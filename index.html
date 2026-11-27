@@ -1,0 +1,3304 @@
+```html
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070d19" />
+  <meta name="description" content="CryptoRate Live — Real-time Cryptocurrency & World Fiat Currency Converter, Profit/ROI, DCA, Compound, Trader Risk Tools, Market Watchlist & Adsterra Configurator." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CryptoRate Live — Crypto &amp; Fiat Currency Calculator</title>
+
+  <!-- Dynamic PWA Manifest & SVG Favicon -->
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d19'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='4' stroke-dasharray='52 16'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='26' fill='%23f59e0b'%3E%E2%82%BF%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: Inter & Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070d19',
+              900: '#0f172a',
+              850: '#131d33',
+              800: '#1e293b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #070d19;
+      color: #f8fafc;
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .my-copy {
+      line-height: 1.75;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .view-panel {
+      animation: panelFadeIn 0.2s ease-out;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .swap-rotate {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .swap-rotate.is-rotated {
+      transform: rotate(180deg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070d19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center bg-[#070d19] text-slate-100 selection:bg-emerald-500/30">
+
+  <!-- Mobile-First App Shell -->
+  <div class="w-full max-w-md min-h-screen flex flex-col bg-[#070d19] sm:border-x sm:border-slate-800/80 relative shadow-2xl">
+
+    <!-- =====================================================================
+         TOP HEADER: LOGO + BRAND + STATUS + LANGUAGE + PRIVACY + SYNC
+         ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-[#070d19]/95 backdrop-blur-md border-b border-slate-800/80 px-3 py-2.5 flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- 'Crypto & Currency Exchange Ring' Vector SVG Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shadow-lg shadow-emerald-500/10 shrink-0">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ringGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+              <linearGradient id="btcGoldGrad" x1="20" y1="16" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="55%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+            </defs>
+            <path d="M15 24C18.5 14.5 28 9 38.5 10.5C46 11.6 52 16.5 54.5 23.5" stroke="url(#ringGrad)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M56.5 16.5L55 24.5L47 22" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M49 40C45.5 49.5 36 55 25.5 53.5C18 52.4 12 47.5 9.5 40.5" stroke="url(#ringGrad)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M7.5 47.5L9 39.5L17 42" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27 21H34.5C37.2 21 39 22.6 39 25.1C39 27 37.8 28.4 36 29C38.4 29.6 40 31.3 40 33.8C40 36.8 37.7 38.8 34.2 38.8H27V21Z" stroke="url(#btcGoldGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M27 29.5H35.2" stroke="url(#btcGoldGrad)" stroke-width="3"/>
+            <path d="M30 17.5V21M34.5 17.5V21M30 38.8V42.5M34.5 38.8V42.5" stroke="url(#btcGoldGrad)" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <h1 class="text-sm font-extrabold tracking-tight text-white truncate leading-tight">
+            CryptoRate <span class="text-emerald-400">Live</span>
+          </h1>
+          <p id="brand-subtitle" class="text-[10px] text-slate-400 truncate">Crypto &amp; World Fiat Calculator</p>
+        </div>
+      </div>
+
+      <!-- Status Pill, Language Switcher, Privacy Mask & Sync Controls -->
+      <div class="flex items-center gap-1 shrink-0">
+        <span id="connection-badge" class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span id="connection-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="connection-label">Live</span>
+        </span>
+
+        <button onclick="toggleLanguage()" id="btn-header-lang" class="px-2 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/35 text-[11px] font-extrabold text-emerald-300 flex items-center justify-center transition active:scale-90" title="Switch Language (English / မြန်မာ)">
+          <span id="header-lang-label">EN</span>
+        </button>
+
+        <button onclick="togglePrivacyMask()" id="btn-privacy-mask" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-xs transition active:scale-90" title="Privacy Mask">
+          <span id="privacy-icon">👁️</span>
+        </button>
+
+        <button onclick="triggerManualSync()" id="btn-manual-sync" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition active:scale-90" title="Refresh Rates Now">
+          <svg id="sync-spinner" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Triggered Price Alert Banner -->
+    <div id="triggered-alerts-banner" class="hidden mx-3.5 mt-3 p-3 rounded-2xl bg-amber-500/15 border border-amber-400/50 space-y-1.5">
+      <div class="flex items-center justify-between">
+        <span id="alert-banner-title" class="text-xs font-extrabold text-amber-300">🔔 Target Price Alert ရောက်ရှိပါပြီ!</span>
+        <button onclick="dismissTriggeredAlerts()" id="alert-banner-close" class="text-[10px] px-2 py-0.5 rounded bg-amber-400/20 text-amber-200 font-bold">ပိတ်ရန်</button>
+      </div>
+      <div id="triggered-alerts-list" class="text-[11px] text-amber-100 space-y-1"></div>
+    </div>
+
+    <!-- =====================================================================
+         MAIN VIEW CONTAINER
+         ===================================================================== -->
+    <main class="flex-1 px-3.5 pt-3.5 pb-36 space-y-4">
+
+      <!-- ===================================================================
+           TAB 1: MAIN CONVERTER (CALC)
+           =================================================================== -->
+      <section id="view-calc" class="view-panel space-y-3.5">
+        <!-- Quick Preset Pairs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <span id="calc-presets-label" class="text-[10px] font-semibold text-slate-500 shrink-0 mr-0.5">⚡ Presets:</span>
+          <button onclick="applyPresetPair('USDT', 'MMK')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-[11px] font-bold text-slate-200 shrink-0 transition active:scale-95">USDT → MMK</button>
+          <button onclick="applyPresetPair('BTC', 'USD')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-[11px] font-bold text-slate-200 shrink-0 transition active:scale-95">BTC → USD</button>
+          <button onclick="applyPresetPair('SOL', 'THB')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-[11px] font-bold text-slate-200 shrink-0 transition active:scale-95">SOL → THB</button>
+          <button onclick="applyPresetPair('ETH', 'SGD')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-[11px] font-bold text-slate-200 shrink-0 transition active:scale-95">ETH → SGD</button>
+        </div>
+
+        <!-- Custom P2P Rate Active Indicator -->
+        <div id="calc-custom-rate-indicator" class="hidden px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs">
+          <span id="calc-custom-rate-text" class="text-amber-300 font-semibold truncate">⚡ Custom P2P Rate Active</span>
+          <button onclick="switchTab('settings')" id="calc-custom-rate-edit" class="text-[11px] underline text-amber-200 hover:text-white shrink-0 ml-2">ပြင်ဆင်ရန်</button>
+        </div>
+
+        <!-- FROM & TO CONVERTER CARDS -->
+        <div class="relative space-y-2.5">
+          <!-- FROM CARD -->
+          <div class="rounded-2xl bg-slate-900/95 border border-emerald-500/35 p-3.5 shadow-lg">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+              <span id="calc-from-label">ပေးမည့် ငွေကြေး / Coin (From)</span>
+              <span id="calc-from-usd-hint" class="font-mono text-slate-300">≈ $0.00 USD</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2.5">
+              <button onclick="openSelectorModal('from')" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 transition active:scale-95 shrink-0">
+                <span id="calc-from-icon" class="text-xl leading-none">₿</span>
+                <div class="text-left">
+                  <div class="flex items-center gap-1">
+                    <span id="calc-from-code" class="text-sm font-extrabold text-white">BTC</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
+                  <p id="calc-from-name" class="text-[10px] text-slate-400 max-w-[80px] truncate">Bitcoin</p>
+                </div>
+              </button>
+
+              <input id="calc-amount-input" type="number" inputmode="decimal" step="any" value="1" oninput="updateConverterView()" placeholder="0.00" class="w-full text-right bg-transparent text-2xl sm:text-3xl font-extrabold text-white focus:outline-none placeholder-slate-600" />
+            </div>
+
+            <!-- Quick Amount Chips -->
+            <div class="grid grid-cols-4 gap-2 mt-3 pt-2.5 border-t border-slate-800/80">
+              <button onclick="setCalcAmount(100)" class="py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs font-bold text-slate-300 transition active:scale-95">100</button>
+              <button onclick="setCalcAmount(1000)" class="py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs font-bold text-slate-300 transition active:scale-95">1,000</button>
+              <button onclick="setCalcAmount(0.5)" class="py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs font-bold text-slate-300 transition active:scale-95">0.5</button>
+              <button onclick="setCalcAmount(1)" class="py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs font-bold text-slate-300 transition active:scale-95">1.0</button>
+            </div>
+          </div>
+
+          <!-- SWAP BUTTON -->
+          <div class="flex justify-center -my-5 relative z-10">
+            <button onclick="swapConverterSides()" id="btn-swap-sides" class="swap-rotate w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/30 border-4 border-[#070d19] transition" title="Swap From & To">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- TO CARD -->
+          <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-3.5 shadow-lg space-y-2.5">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span id="calc-to-label">ရရှိမည့် ငွေကြေး / Coin (To)</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="copyConverterSummary()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-emerald-400 font-semibold transition active:scale-95">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  <span id="calc-copy-label">Copy</span>
+                </button>
+                <button onclick="shareConverterSummary()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[11px] text-emerald-300 font-semibold transition active:scale-95">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                  <span id="calc-share-label">Share</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2.5">
+              <button onclick="openSelectorModal('to')" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 transition active:scale-95 shrink-0">
+                <span id="calc-to-icon" class="text-xl leading-none">🇲🇲</span>
+                <div class="text-left">
+                  <div class="flex items-center gap-1">
+                    <span id="calc-to-code" class="text-sm font-extrabold text-white">MMK</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
+                  <p id="calc-to-name" class="text-[10px] text-slate-400 max-w-[80px] truncate">Myanmar Kyat</p>
+                </div>
+              </button>
+
+              <div class="text-right min-w-0 flex-1">
+                <div id="calc-to-result" class="text-xl sm:text-2xl font-extrabold text-emerald-400 truncate">0.00</div>
+                <div id="calc-unit-rate" class="text-[11px] font-mono text-slate-400 truncate mt-0.5">1 BTC = 0 MMK</div>
+              </div>
+            </div>
+
+            <!-- Target / Custom P2P Rate Simulator -->
+            <div class="pt-2.5 border-t border-slate-800/80 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-target-rate-input" id="calc-target-label" class="text-[11px] text-amber-300 font-semibold">🎯 Target / P2P Rate (1 From = ? To):</label>
+                <button onclick="clearTargetRate()" id="calc-target-clear-btn" class="text-[10px] text-slate-400 hover:text-white">ရှင်းရန်</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="calc-target-rate-input" type="number" inputmode="decimal" step="any" oninput="updateConverterView()" placeholder="Optional target rate (ဥပမာ- 4600)" class="flex-1 rounded-xl bg-slate-950 border border-slate-700/90 px-3 py-1.5 text-xs font-mono font-bold text-amber-200 placeholder-slate-600 focus:outline-none focus:border-amber-400" />
+                <span id="calc-target-diff-badge" class="text-[11px] font-mono font-bold text-slate-400 shrink-0">--</span>
+              </div>
+              <p id="calc-target-output" class="hidden text-xs font-bold text-amber-300"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMIZABLE MULTI-CURRENCY COMPARISON GRID -->
+        <div class="pt-1 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 id="comp-grid-title" class="text-xs font-bold text-slate-200">🌍 အခြားနိုင်ငံငွေကြေးများဖြင့် တစ်ပြိုင်နက် နှိုင်းယှဉ်ချက်</h2>
+              <p id="comp-grid-subtitle" class="text-[10px] text-slate-500">Card တစ်ခုချင်းစီကို နှိပ်၍ ကိုယ်စိတ်ကြိုက် ငွေကြေး/Coin ပြောင်းထည့်နိုင်ပါသည်</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openAddComparisonPicker()" id="btn-add-comp-slot" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 transition active:scale-95">
+                + ထည့်ရန်
+              </button>
+              <button onclick="resetComparisonSlots()" id="btn-reset-comp-slot" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 transition active:scale-95">
+                ↻ မူလ
+              </button>
+            </div>
+          </div>
+
+          <div id="comparison-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- ADSTERRA NATIVE BANNER SLOT -->
+        <!-- ADSTERRA_NATIVE_BANNER_SLOT -->
+        <div id="adsterra-native-slot" class="empty:hidden rounded-2xl overflow-hidden bg-slate-900/60 border border-slate-800/70 p-2"></div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2: PROFIT / DCA / COMPOUND CALCULATOR (PROFIT)
+           =================================================================== -->
+      <section id="view-profit" class="view-panel hidden space-y-3.5">
+        <div>
+          <h2 id="profit-main-title" class="text-base font-extrabold text-white">📈 ROI, DCA &amp; Compound Calculator</h2>
+          <p id="profit-main-subtitle" class="text-xs text-slate-400">အမြတ်/အရှုံး၊ DCA ပျမ်းမျှဝယ်စျေး နှင့် Reinvest Compound တွက်ချက်ပါ</p>
+        </div>
+
+        <!-- 3-Way Sub-Tab Switcher -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800">
+          <button onclick="setProfitMode('roi')" id="profit-tab-roi" class="py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">ROI / Profit</button>
+          <button onclick="setProfitMode('dca')" id="profit-tab-dca" class="py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">DCA Avg</button>
+          <button onclick="setProfitMode('compound')" id="profit-tab-compound" class="py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Compound</button>
+        </div>
+
+        <!-- MODE A: SINGLE TRADE ROI / PROFIT -->
+        <div id="profit-mode-roi" class="space-y-3.5">
+          <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Coin</label>
+                <select id="roi-coin-select" onchange="onRoiCoinChanged()" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Currency</label>
+                <select id="roi-fiat-select" onchange="calculateRoiView()" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"></select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <label class="text-slate-400">Investment</label>
+                <span id="roi-invest-usd-label" class="font-mono text-slate-400">≈ $0.00 USD</span>
+              </div>
+              <div class="relative flex items-center">
+                <input id="roi-investment-input" type="number" inputmode="decimal" step="any" value="1000000" oninput="calculateRoiView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 pr-16 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
+                <span id="roi-fiat-suffix" class="absolute right-3 text-xs font-mono font-bold text-emerald-400">MMK</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] text-slate-400">Buy Price (USD)</label>
+                  <button onclick="fillRoiWithLivePrice()" class="text-[10px] text-emerald-400 hover:underline font-semibold">Live</button>
+                </div>
+                <input id="roi-buy-input" type="number" inputmode="decimal" step="any" value="140" oninput="calculateRoiView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Sell Price (USD)</label>
+                <input id="roi-sell-input" type="number" inputmode="decimal" step="any" value="210" oninput="calculateRoiView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <label class="text-slate-400">Exchange Fee (%)</label>
+                <div class="flex gap-1">
+                  <button onclick="setRoiFee(0.1)" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300">0.1%</button>
+                  <button onclick="setRoiFee(0.2)" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300">0.2%</button>
+                  <button onclick="setRoiFee(0.5)" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300">0.5%</button>
+                </div>
+              </div>
+              <input id="roi-fee-input" type="number" inputmode="decimal" step="any" value="0.1" oninput="calculateRoiView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+
+          <div id="roi-result-box" class="rounded-2xl bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/40 p-4 shadow-xl space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-emerald-300">📊 ROI Summary</span>
+              <span id="roi-coins-qty" class="text-[11px] font-mono text-slate-300">0.0000 COIN</span>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-800/80 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Total Return:</span>
+                <span id="roi-total-return" class="font-bold text-white text-sm">0.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Net Profit / Loss:</span>
+                <span id="roi-net-profit" class="font-extrabold text-emerald-400 text-base">+0.00</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400">ROI %:</span>
+                <span id="roi-percent-badge" class="px-2.5 py-0.5 rounded-full font-mono font-bold bg-emerald-500/20 text-emerald-300">+0.00%</span>
+              </div>
+            </div>
+            <button onclick="saveRoiResultToHistory()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-500/30 text-xs font-bold text-emerald-300 transition active:scale-98">
+              💾 Save ROI to History
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE B: DCA AVERAGING CALCULATOR -->
+        <div id="profit-mode-dca" class="hidden space-y-3.5">
+          <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Coin</label>
+                <select id="dca-coin-select" onchange="onDcaCoinChanged()" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Currency</label>
+                <select id="dca-fiat-select" onchange="renderDcaRows(); calculateDcaView();" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"></select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs font-bold text-slate-200">Buy Entries</span>
+              <button onclick="addDcaEntry()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition">+ Add Entry</button>
+            </div>
+
+            <div id="dca-rows-container" class="space-y-2"></div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] text-slate-400">Current / Target Price (USD)</label>
+                <button onclick="fillDcaLivePrice()" class="text-[10px] text-emerald-400 hover:underline font-semibold">Live</button>
+              </div>
+              <input id="dca-target-price-input" type="number" inputmode="decimal" step="any" value="220" oninput="calculateDcaView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-950/75 via-slate-900 to-slate-900 border border-emerald-500/35 p-4 shadow-xl space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-emerald-300">📉 DCA Summary</span>
+              <span id="dca-total-coins" class="text-[11px] font-mono text-slate-300">0.0000</span>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-800/80 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Total Invested:</span>
+                <span id="dca-total-invested" class="font-bold text-white">0.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Average Buy Price:</span>
+                <span id="dca-avg-buy-usd" class="font-mono font-bold text-amber-300">$0.00 USD</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Current / Target Value:</span>
+                <span id="dca-current-value" class="font-bold text-white">0.00</span>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <span class="text-slate-400">Net PnL &amp; ROI:</span>
+                <span id="dca-net-pnl" class="font-extrabold text-emerald-400 text-sm">+0.00 (+0.00%)</span>
+              </div>
+            </div>
+            <button onclick="saveDcaResultToHistory()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-500/30 text-xs font-bold text-emerald-300 transition active:scale-98">
+              💾 Save DCA to History
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE C: COMPOUND PROFIT / REINVEST SIMULATOR -->
+        <div id="profit-mode-compound" class="hidden space-y-3.5">
+          <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Initial Capital</label>
+                <input id="comp-initial-input" type="number" inputmode="decimal" step="any" value="1000" oninput="calculateCompoundView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Currency</label>
+                <select id="comp-fiat-select" onchange="calculateCompoundView()" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Gain / Period (%)</label>
+                <input id="comp-rate-input" type="number" inputmode="decimal" step="any" value="5" oninput="calculateCompoundView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-emerald-300 focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Periods</label>
+                <input id="comp-periods-input" type="number" inputmode="numeric" value="12" oninput="calculateCompoundView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Reinvest (%)</label>
+                <input id="comp-reinvest-input" type="number" inputmode="decimal" value="100" oninput="calculateCompoundView()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-amber-300 focus:outline-none focus:border-emerald-400" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-950/75 via-slate-900 to-slate-900 border border-emerald-500/35 p-4 shadow-xl space-y-2">
+            <span class="text-xs font-extrabold text-emerald-300">🌱 Compound Growth Summary</span>
+            <div class="flex justify-between text-xs pt-1">
+              <span class="text-slate-400">Final Total Value:</span>
+              <span id="comp-final-value" class="font-extrabold text-emerald-400 text-base">0.00</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-400">Total Profit Gain:</span>
+              <span id="comp-total-gain" class="font-bold text-white">+0.00</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-400">Withdrawn Profit:</span>
+              <span id="comp-withdrawn-gain" class="font-mono text-amber-300">0.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: MARKET / PINNED WATCHLIST / PRICE ALERTS (MARKET)
+           =================================================================== -->
+      <section id="view-market" class="view-panel hidden space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-white">📊 Live Market &amp; Alerts</h2>
+            <p class="text-xs text-slate-400">Tap a coin to open in Converter</p>
+          </div>
+          <select id="market-currency-select" onchange="renderMarketView()" class="rounded-xl bg-slate-900 border border-emerald-500/40 px-2.5 py-2 text-xs font-bold text-emerald-300 focus:outline-none"></select>
+        </div>
+
+        <!-- Pinned Watchlist -->
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-300">📌 Pinned Watchlist</span>
+            <span id="pinned-count-label" class="text-[10px] font-mono text-slate-400">0 pinned</span>
+          </div>
+          <div id="pinned-watchlist-container" class="flex gap-2 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- Price Alert Creator & Active Alerts -->
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-300">🔔 Price Alert (Target USD)</span>
+            <span class="text-[10px] text-slate-400">Notifies when reached</span>
+          </div>
+          <div class="grid grid-cols-12 gap-1.5">
+            <select id="alert-coin-select" class="col-span-4 rounded-xl bg-slate-950 border border-slate-700 px-2 py-2 text-xs font-bold text-white focus:outline-none"></select>
+            <select id="alert-dir-select" class="col-span-3 rounded-xl bg-slate-950 border border-slate-700 px-1.5 py-2 text-xs font-bold text-amber-300 focus:outline-none">
+              <option value="above">≥ Above</option>
+              <option value="below">≤ Below</option>
+            </select>
+            <input id="alert-target-usd-input" type="number" inputmode="decimal" step="any" placeholder="USD" class="col-span-3 rounded-xl bg-slate-950 border border-slate-700 px-2 py-2 text-xs font-mono font-bold text-white focus:outline-none" />
+            <button onclick="addPriceAlert()" class="col-span-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-95">+</button>
+          </div>
+          <div id="active-alerts-container" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input id="market-search-input" type="text" oninput="renderMarketView()" placeholder="Search coin name or ticker (BTC, SOL, TON)..." class="w-full rounded-xl bg-slate-900 border border-slate-800 pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        </div>
+
+        <!-- Market Items -->
+        <div id="market-items-container" class="space-y-2"></div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 4: TRADER & DEFI RISK TOOLS (TOOLS)
+           =================================================================== -->
+      <section id="view-tools" class="view-panel hidden space-y-3.5">
+        <div>
+          <h2 class="text-base font-extrabold text-white">🛡️ Trader &amp; DeFi Risk Tools</h2>
+          <p class="text-xs text-slate-400">Position Size, Leverage/Liq, TP/SL, Funding, Drawdown, Spread &amp; IL</p>
+        </div>
+
+        <!-- Tool Selector Grid (8 Tools) -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="selectTraderTool('pos')" id="tool-btn-pos" class="trader-tool-btn py-2 px-1.5 rounded-xl bg-emerald-500 text-slate-950 text-[10px] font-extrabold transition">Pos &amp; Risk</button>
+          <button onclick="selectTraderTool('lev')" id="tool-btn-lev" class="trader-tool-btn py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-bold transition">Lev &amp; Liq</button>
+          <button onclick="selectTraderTool('tpsl')" id="tool-btn-tpsl" class="trader-tool-btn py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-bold transition">TP/SL &amp; BE</button>
+          <button onclick="selectTraderTool('scale')" id="tool-btn-scale" class="trader-tool-btn py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-bold transition">TP1-3 Out</button>
+          <button onclick="selectTraderTool('fund')" id="tool-btn-fund" class="trader-tool-btn py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-bold transition">Funding</button>
+          <button onclick="selectTraderTool('dd')" id="tool-btn-dd" class="trader-tool-btn py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-bold transition">Max Loss</button>
+          <button onclick="selectTraderTool('spread')" id="tool-btn-spread" class="trader-tool-btn py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-bold transition">P2P Spread</button>
+          <button onclick="selectTraderTool('il')" id="tool-btn-il" class="trader-tool-btn py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-bold transition">LP IL %</button>
+        </div>
+
+        <!-- TOOL 1: POSITION SIZE & RISK -->
+        <div id="tool-panel-pos" class="trader-panel rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-emerald-300">🎯 Position Size &amp; Risk Calculator</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Account Balance (USD)</label>
+              <input id="pos-balance" type="number" inputmode="decimal" value="1000" oninput="calcPositionSize()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Risk Per Trade (%)</label>
+              <input id="pos-risk-pct" type="number" inputmode="decimal" step="0.1" value="2" oninput="calcPositionSize()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-rose-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Entry Price (USD)</label>
+              <input id="pos-entry" type="number" inputmode="decimal" step="any" value="200" oninput="calcPositionSize()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Stop-Loss Price (USD)</label>
+              <input id="pos-sl" type="number" inputmode="decimal" step="any" value="190" oninput="calcPositionSize()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-amber-300" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Max Loss Allowed:</span><span id="pos-out-maxloss" class="font-bold text-rose-400">$20.00 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Position Size (USD):</span><span id="pos-out-size-usd" class="font-bold text-emerald-400">$400.00 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Position Size (Units):</span><span id="pos-out-size-units" class="font-mono font-bold text-white">2.0000</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Local Currency Risk:</span><span id="pos-out-local-risk" class="font-bold text-amber-300">90,000.00 MMK</span></div>
+          </div>
+        </div>
+
+        <!-- TOOL 2: LEVERAGE, MARGIN & LIQUIDATION -->
+        <div id="tool-panel-lev" class="trader-panel hidden rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-emerald-300">⚡ Leverage, Margin &amp; Liquidation Estimator</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Side</label>
+              <select id="lev-side" onchange="calcLeverageLiq()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+                <option value="long">Long (Buy)</option>
+                <option value="short">Short (Sell)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Leverage (1x - 100x)</label>
+              <input id="lev-mult" type="number" inputmode="decimal" min="1" max="125" value="10" oninput="calcLeverageLiq()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-amber-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Initial Margin (USD)</label>
+              <input id="lev-margin" type="number" inputmode="decimal" value="100" oninput="calcLeverageLiq()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Entry Price (USD)</label>
+              <input id="lev-entry" type="number" inputmode="decimal" step="any" value="90000" oninput="calcLeverageLiq()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Position Exposure:</span><span id="lev-out-exposure" class="font-bold text-emerald-400">$1,000.00 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Est. Liquidation Price:</span><span id="lev-out-liq" class="font-mono font-extrabold text-rose-400">$81,450.00 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Move to Liquidation:</span><span id="lev-out-move-pct" class="font-mono text-amber-300">9.50%</span></div>
+          </div>
+        </div>
+
+        <!-- TOOL 3: TP / SL & BREAKEVEN PLANNER -->
+        <div id="tool-panel-tpsl" class="trader-panel hidden rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-emerald-300">⚖️ TP / SL &amp; Breakeven Price Planner</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Side</label>
+              <select id="tpsl-side" onchange="calcTpSlBreakeven()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+                <option value="long">Long</option>
+                <option value="short">Short</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Fee per Side (%)</label>
+              <input id="tpsl-fee" type="number" inputmode="decimal" step="0.01" value="0.05" oninput="calcTpSlBreakeven()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-amber-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Entry Price (USD)</label>
+              <input id="tpsl-entry" type="number" inputmode="decimal" step="any" value="100" oninput="calcTpSlBreakeven()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Position Size (USD)</label>
+              <input id="tpsl-size" type="number" inputmode="decimal" step="any" value="1000" oninput="calcTpSlBreakeven()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Take-Profit (TP USD)</label>
+              <input id="tpsl-tp" type="number" inputmode="decimal" step="any" value="108" oninput="calcTpSlBreakeven()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-emerald-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Stop-Loss (SL USD)</label>
+              <input id="tpsl-sl" type="number" inputmode="decimal" step="any" value="96" oninput="calcTpSlBreakeven()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-rose-300" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Breakeven Price (After Fee):</span><span id="tpsl-out-be" class="font-mono font-extrabold text-amber-300">$100.10 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Est. Profit at TP:</span><span id="tpsl-out-profit" class="font-bold text-emerald-400">+$79.00 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Est. Loss at SL:</span><span id="tpsl-out-loss" class="font-bold text-rose-400">-$41.00 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Reward : Risk Ratio:</span><span id="tpsl-out-rr" class="font-mono font-bold text-white">1 : 1.93</span></div>
+          </div>
+        </div>
+
+        <!-- TOOL 4: PARTIAL TAKE-PROFIT (TP1 / TP2 / TP3) SCALE-OUT -->
+        <div id="tool-panel-scale" class="trader-panel hidden rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-emerald-300">🪜 Partial Take-Profit (TP1 / TP2 / TP3)</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Entry Price (USD)</label>
+              <input id="scale-entry" type="number" inputmode="decimal" step="any" value="100" oninput="calcScaleOut()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Position Size (USD)</label>
+              <input id="scale-size" type="number" inputmode="decimal" step="any" value="1000" oninput="calcScaleOut()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs font-bold text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-[11px]">
+            <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="font-bold text-emerald-300 block">TP1</span>
+              <input id="scale-tp1-price" type="number" inputmode="decimal" step="any" value="105" oninput="calcScaleOut()" placeholder="Price" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 text-xs text-white" />
+              <input id="scale-tp1-pct" type="number" inputmode="decimal" value="40" oninput="calcScaleOut()" placeholder="%" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 text-xs text-amber-300" />
+            </div>
+            <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="font-bold text-emerald-300 block">TP2</span>
+              <input id="scale-tp2-price" type="number" inputmode="decimal" step="any" value="112" oninput="calcScaleOut()" placeholder="Price" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 text-xs text-white" />
+              <input id="scale-tp2-pct" type="number" inputmode="decimal" value="35" oninput="calcScaleOut()" placeholder="%" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 text-xs text-amber-300" />
+            </div>
+            <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="font-bold text-emerald-300 block">TP3</span>
+              <input id="scale-tp3-price" type="number" inputmode="decimal" step="any" value="120" oninput="calcScaleOut()" placeholder="Price" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 text-xs text-white" />
+              <input id="scale-tp3-pct" type="number" inputmode="decimal" value="25" oninput="calcScaleOut()" placeholder="%" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 text-xs text-amber-300" />
+            </div>
+          </div>
+          <div id="scale-out-summary" class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1 text-xs"></div>
+        </div>
+
+        <!-- TOOL 5: FUNDING FEE & HOLDING COST -->
+        <div id="tool-panel-fund" class="trader-panel hidden rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-emerald-300">⏳ Funding Fee &amp; Holding Cost Estimator</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Size (USD)</label>
+              <input id="fund-size" type="number" inputmode="decimal" value="5000" oninput="calcFundingCost()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">8h Rate (%)</label>
+              <input id="fund-rate" type="number" inputmode="decimal" step="0.001" value="0.01" oninput="calcFundingCost()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-amber-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Hours Held</label>
+              <input id="fund-hours" type="number" inputmode="decimal" value="24" oninput="calcFundingCost()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Funding Intervals (8h):</span><span id="fund-out-intervals" class="font-mono text-slate-200">3.00</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Est. Funding Cost (USD):</span><span id="fund-out-usd" class="font-bold text-rose-400">$1.50 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">In Local Currency:</span><span id="fund-out-local" class="font-bold text-amber-300">6,750.00 MMK</span></div>
+          </div>
+        </div>
+
+        <!-- TOOL 6: DAILY DRAWDOWN / MAX LOSS GUARD -->
+        <div id="tool-panel-dd" class="trader-panel hidden rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-emerald-300">🛑 Daily Drawdown / Max Loss Guard</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Balance (USD)</label>
+              <input id="dd-balance" type="number" inputmode="decimal" value="2000" oninput="calcDailyDrawdown()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Max DD (%)</label>
+              <input id="dd-max-pct" type="number" inputmode="decimal" step="0.5" value="5" oninput="calcDailyDrawdown()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-amber-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Today Loss ($)</label>
+              <input id="dd-today-loss" type="number" inputmode="decimal" value="35" oninput="calcDailyDrawdown()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-rose-300" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Daily Max Loss Limit:</span><span id="dd-out-limit" class="font-bold text-rose-400">$100.00 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Remaining Buffer Today:</span><span id="dd-out-remaining" class="font-bold text-emerald-400">$65.00 USD</span></div>
+            <div id="dd-out-status" class="pt-1 text-[11px] font-bold text-emerald-300">✅ Within daily risk limit</div>
+          </div>
+        </div>
+
+        <!-- TOOL 7: P2P BUY VS SELL SPREAD CALCULATOR -->
+        <div id="tool-panel-spread" class="trader-panel hidden rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-emerald-300">💱 P2P Buy vs Sell Spread Calculator</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Buy Rate</label>
+              <input id="spread-buy-rate" type="number" inputmode="decimal" step="any" value="4480" oninput="calcP2pSpread()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-emerald-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Sell Rate</label>
+              <input id="spread-sell-rate" type="number" inputmode="decimal" step="any" value="4530" oninput="calcP2pSpread()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-amber-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">USDT Qty</label>
+              <input id="spread-qty" type="number" inputmode="decimal" step="any" value="200" oninput="calcP2pSpread()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Rate Spread:</span><span id="spread-out-diff" class="font-mono font-bold text-amber-300">50.00 (1.12%)</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Gross Spread Value:</span><span id="spread-out-total" class="font-extrabold text-emerald-400">10,000.00</span></div>
+          </div>
+        </div>
+
+        <!-- TOOL 8: IMPERMANENT LOSS (IL) CALCULATOR -->
+        <div id="tool-panel-il" class="trader-panel hidden rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-emerald-300">💧 Impermanent Loss (IL) Calculator</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">LP Value ($)</label>
+              <input id="il-lp-value" type="number" inputmode="decimal" value="2000" oninput="calcImpermanentLoss()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Price Change %</label>
+              <input id="il-price-change-pct" type="number" inputmode="decimal" step="any" value="50" oninput="calcImpermanentLoss()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-amber-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Pool Weight</label>
+              <select id="il-weight" onchange="calcImpermanentLoss()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2 py-2 text-xs font-bold text-white">
+                <option value="50">50 / 50</option>
+              </select>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Impermanent Loss (%):</span><span id="il-out-pct" class="font-mono font-extrabold text-rose-400">-2.02%</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">IL Impact (USD):</span><span id="il-out-usd" class="font-bold text-rose-300">-$40.40 USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">IL Impact (Local):</span><span id="il-out-local" class="font-bold text-amber-300">-181,800.00 MMK</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 5: SETTINGS, SYNC, PORTFOLIO, JOURNAL, BACKUP & ADS (SET)
+           =================================================================== -->
+      <section id="view-settings" class="view-panel hidden space-y-4">
+        <div>
+          <h2 id="set-main-title" class="text-base font-extrabold text-white">⚙️ Settings, Sync, Portfolio &amp; Ads</h2>
+          <p id="set-main-subtitle" class="text-xs text-slate-400">Language, Auto-Sync, P2P Rate, Portfolio, Journal, Backup &amp; Adsterra</p>
+        </div>
+
+        <!-- 0. Bilingual Language Switcher Card -->
+        <div class="rounded-2xl bg-slate-900/95 border border-emerald-500/35 p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h3 id="set-lang-title" class="text-xs font-extrabold text-emerald-300">🌐 App Language / ဘာသာစကား</h3>
+            <p id="set-lang-desc" class="text-[11px] text-slate-400">Switch interface between English and Burmese (မြန်မာ)</p>
+          </div>
+          <div class="flex rounded-xl bg-slate-950 border border-slate-700 p-1 shrink-0">
+            <button onclick="setLanguage('my')" id="lang-opt-my" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 transition">မြန်မာ</button>
+            <button onclick="setLanguage('en')" id="lang-opt-en" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">English</button>
+          </div>
+        </div>
+
+        <!-- 1. Auto-Sync ON/OFF & Interval Selector (5s, 15s, 30s, 60s) -->
+        <div class="rounded-2xl bg-slate-900/95 border border-emerald-500/30 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 id="set-sync-title" class="text-xs font-extrabold text-emerald-300">🔄 Auto-Sync &amp; Polling Interval</h3>
+              <p id="set-sync-desc" class="text-[10px] text-slate-400">Toggle Auto ON/OFF or tap Refresh button (5s, 15s, 30s, 60s)</p>
+            </div>
+            <button onclick="toggleAutoSyncEnabled()" id="btn-autosync-toggle" class="w-12 h-6 rounded-full bg-emerald-500 p-1 transition-colors flex items-center shrink-0" title="Toggle Auto-Sync">
+              <span id="knob-autosync-toggle" class="w-4 h-4 rounded-full bg-white transition-transform translate-x-6"></span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setSyncIntervalSeconds(5)" id="sync-int-5" class="py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-slate-300 transition">5s</button>
+            <button onclick="setSyncIntervalSeconds(15)" id="sync-int-15" class="py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-slate-300 transition">15s</button>
+            <button onclick="setSyncIntervalSeconds(30)" id="sync-int-30" class="py-2 rounded-xl bg-emerald-500/20 border border-emerald-500 text-xs font-mono font-extrabold text-emerald-300 transition">30s</button>
+            <button onclick="setSyncIntervalSeconds(60)" id="sync-int-60" class="py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-slate-300 transition">60s</button>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <span id="set-last-sync-text">Last Sync: Built-in Rates</span>
+            <span id="set-auto-sync-countdown" class="text-emerald-400">Auto (30s): 30s</span>
+          </div>
+        </div>
+
+        <!-- 2. Default Currency & Decimal Precision -->
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <div>
+            <label id="set-def-curr-label" class="block text-xs font-bold text-slate-200 mb-1">🌍 Default Currency</label>
+            <select id="set-default-currency" onchange="onDefaultCurrencyChanged()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">🔢 Decimal Places</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setPrecision(2)" id="prec-btn-2" class="py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-slate-300">2 Dec</button>
+              <button onclick="setPrecision(4)" id="prec-btn-4" class="py-2 rounded-xl bg-emerald-500/20 border border-emerald-500 text-xs font-bold text-emerald-300">4 Dec</button>
+              <button onclick="setPrecision(8)" id="prec-btn-8" class="py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-slate-300">8 Dec</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Custom P2P Rate -->
+        <div class="rounded-2xl bg-slate-900/95 border border-amber-500/35 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold text-amber-300">💱 Custom P2P Exchange Rate</h3>
+              <p class="text-[10px] text-slate-400">Default: 1 USD = 4,500 MMK (editable per currency)</p>
+            </div>
+            <button onclick="toggleCustomP2pEnabled()" id="btn-p2p-toggle" class="w-12 h-6 rounded-full bg-amber-500 p-1 transition-colors flex items-center shrink-0">
+              <span id="knob-p2p-toggle" class="w-4 h-4 rounded-full bg-white transition-transform translate-x-6"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-bold text-slate-300 shrink-0">1 USD =</span>
+            <input id="set-p2p-rate-input" type="number" inputmode="decimal" step="any" value="4500" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm font-bold text-amber-300 focus:outline-none focus:border-amber-400" />
+            <select id="set-p2p-currency-select" onchange="loadP2pRateForSelectedCurrency()" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white focus:outline-none"></select>
+          </div>
+
+          <button onclick="saveP2pRateSetting()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-98">
+            ✔ Save P2P Rate
+          </button>
+        </div>
+
+        <!-- 4. Portfolio Allocation View -->
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-emerald-300">💼 Portfolio Allocation (%)</h3>
+            <span id="portfolio-total-label" class="text-[11px] font-mono font-bold text-white">0.00 USD</span>
+          </div>
+          <div class="grid grid-cols-12 gap-1.5">
+            <select id="portfolio-asset-select" class="col-span-6 rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white focus:outline-none"></select>
+            <input id="portfolio-qty-input" type="number" inputmode="decimal" step="any" placeholder="Qty" class="col-span-4 rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white focus:outline-none" />
+            <button onclick="addOrUpdatePortfolioHolding()" class="col-span-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">+</button>
+          </div>
+          <div id="portfolio-allocation-bar" class="w-full h-3 rounded-full overflow-hidden bg-slate-950 flex border border-slate-800"></div>
+          <div id="portfolio-holdings-list" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <!-- 5. Trade Journal & Win-Rate Tracker -->
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-emerald-300">📓 Trade Journal &amp; Win Rate</h3>
+            <span id="journal-stats-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-200">0 Trades • 0% WR</span>
+          </div>
+          <div class="grid grid-cols-12 gap-1.5">
+            <input id="journal-pair-input" type="text" placeholder="BTC/USDT" class="col-span-4 rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs font-bold text-white uppercase focus:outline-none" />
+            <select id="journal-side-select" class="col-span-3 rounded-xl bg-slate-950 border border-slate-700 px-1.5 py-2 text-xs font-bold text-amber-300 focus:outline-none">
+              <option value="LONG">LONG</option>
+              <option value="SHORT">SHORT</option>
+            </select>
+            <input id="journal-pnl-input" type="number" inputmode="decimal" step="any" placeholder="PnL $" class="col-span-3 rounded-xl bg-slate-950 border border-slate-700 px-2 py-2 text-xs font-mono font-bold text-white focus:outline-none" />
+            <button onclick="addTradeJournalEntry()" class="col-span-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">+</button>
+          </div>
+          <div id="trade-journal-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+        </div>
+
+        <!-- 6. Saved Calculation History -->
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-200">🗂️ Saved Calculation History</h3>
+            <button onclick="clearHistoryLedger()" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 font-bold">Clear</button>
+          </div>
+          <div id="history-ledger-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+        </div>
+
+        <!-- 7. Export / Import Backup (JSON & CSV) -->
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-2.5">
+          <h3 class="text-xs font-extrabold text-slate-200">💾 Backup &amp; Restore (JSON / CSV)</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="exportBackupJson()" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-emerald-300 transition">Export JSON</button>
+            <button onclick="exportJournalCsv()" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-amber-300 transition">Export CSV</button>
+            <label class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-sky-300 text-center cursor-pointer transition">
+              Import JSON
+              <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 8. Quick Adsterra Slot Configurator & Preview/Test Mode -->
+        <div class="rounded-2xl bg-slate-900/95 border border-emerald-500/30 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xs font-extrabold text-emerald-300">📢 Adsterra Slot Configurator</h3>
+              <p class="text-[10px] text-slate-400">Native Banner, 320x50 Banner, Social Bar, Direct Link &amp; Cooldown</p>
+            </div>
+            <span id="ad-config-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Ready</span>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">Native Banner Code / Snippet</label>
+              <textarea id="ad-native-code" rows="2" placeholder="Paste Adsterra Native Banner script & container div..." class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] font-mono text-slate-200 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">320x50 Banner Code / Snippet</label>
+              <textarea id="ad-banner320-code" rows="2" placeholder="Paste Adsterra 320x50 atOptions script..." class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] font-mono text-slate-200 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">Social Bar Script / URL</label>
+              <input id="ad-social-code" type="text" placeholder="https://... or <script src='//...'></script>" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] font-mono text-slate-200 focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Direct Link URL</label>
+                <input id="ad-direct-link" type="url" placeholder="https://..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] font-mono text-slate-200 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Cooldown (Sec)</label>
+                <input id="ad-cooldown-sec" type="number" inputmode="numeric" value="30" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] font-mono font-bold text-amber-300 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="saveAdsterraConfig(false)" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">Save &amp; Apply Ads</button>
+            <button onclick="toggleAdPreviewMode()" id="btn-ad-preview-mode" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-bold text-xs text-amber-300 transition">Test Preview: OFF</button>
+          </div>
+        </div>
+
+        <!-- 9. PWA & Vercel / Android APK Packaging Guide -->
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-white">📱 PWA, Vercel &amp; Web APK Guide</h3>
+            <span id="pwa-status-pill" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">PWA Ready</span>
+          </div>
+          <p class="text-[11px] text-slate-400 my-copy">
+            • <strong>Vercel Deploy:</strong> Upload this file as <span class="font-mono text-emerald-300">index.html</span> to Vercel for instant HTTPS hosting.<br/>
+            • <strong>Home Screen / APK:</strong> Add to Home Screen in mobile browsers, or wrap your HTTPS URL using Android WebView, Capacitor, or PWABuilder to package an APK.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =====================================================================
+         CURRENCY & COIN SELECTOR MODAL (CRYPTO FIRST IN 'ALL')
+         ===================================================================== -->
+    <div id="selector-modal" class="hidden fixed inset-0 z-50 flex justify-center bg-[#070d19]/95 backdrop-blur-md">
+      <div class="w-full max-w-md h-full flex flex-col bg-[#070d19] sm:border-x sm:border-slate-800">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center gap-3 shrink-0">
+          <button onclick="closeSelectorModal()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 transition active:scale-90">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div>
+            <h2 id="selector-modal-title" class="text-sm font-extrabold text-white">ငွေကြေး သို့မဟုတ် Coin ရွေးချယ်ပါ</h2>
+            <p id="selector-modal-subtitle" class="text-[11px] text-slate-400">Select Cryptocurrency or Country Currency</p>
+          </div>
+        </div>
+
+        <div class="p-3.5 pb-2.5 space-y-2.5 shrink-0 border-b border-slate-800/70">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input id="selector-search-input" type="text" oninput="renderSelectorModalList()" placeholder="နိုင်ငံအမည်၊ ငွေကြေးကုဒ် (MMK, THB, BTC, SOL)..." class="w-full rounded-xl bg-slate-900 border border-slate-700 pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setSelectorCategory('all')" id="sel-cat-all" class="py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950">အားလုံး</button>
+            <button onclick="setSelectorCategory('favorites')" id="sel-cat-favorites" class="py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800">★ မှတ်ထား</button>
+            <button onclick="setSelectorCategory('crypto')" id="sel-cat-crypto" class="py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800">Crypto</button>
+            <button onclick="setSelectorCategory('fiat')" id="sel-cat-fiat" class="py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800">နိုင်ငံငွေ</button>
+          </div>
+        </div>
+
+        <div id="selector-list-container" class="flex-1 overflow-y-auto px-3.5 py-2 divide-y divide-slate-800/70"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         DEDICATED ADD COUNTRY / CURRENCY / COIN PICKER MODAL ('+ ADD')
+         ===================================================================== -->
+    <div id="add-country-modal" class="hidden fixed inset-0 z-50 flex justify-center bg-[#070d19]/95 backdrop-blur-md">
+      <div class="w-full max-w-md h-full flex flex-col bg-[#070d19] sm:border-x sm:border-slate-800">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <button onclick="closeAddCountryModal()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 transition active:scale-90 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="min-w-0">
+              <h2 id="add-country-modal-title" class="text-sm font-extrabold text-white truncate">🌍 နိုင်ငံ / ငွေကြေး ရွေးချယ်ထည့်ရန်</h2>
+              <p id="add-country-modal-subtitle" class="text-[11px] text-slate-400 truncate">Select a country currency or coin to add to comparison grid</p>
+            </div>
+          </div>
+          <span id="add-country-slot-counter" class="text-[10px] font-mono px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-emerald-300 shrink-0">4/10</span>
+        </div>
+
+        <div class="p-3.5 pb-2.5 space-y-2.5 shrink-0 border-b border-slate-800/70">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input id="add-country-search-input" type="text" oninput="renderAddCountryModalList()" placeholder="Search country or currency (Thailand, THB, JPY, SGD, BTC)..." class="w-full rounded-xl bg-slate-900 border border-slate-700 pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setAddCountryFilter('fiat')" id="add-filter-fiat" class="py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950">🌍 နိုင်ငံငွေ</button>
+            <button onclick="setAddCountryFilter('crypto')" id="add-filter-crypto" class="py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800">🪙 Crypto</button>
+            <button onclick="setAddCountryFilter('all')" id="add-filter-all" class="py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800">အားလုံး</button>
+          </div>
+        </div>
+
+        <div id="add-country-list-container" class="flex-1 overflow-y-auto px-3.5 py-2 divide-y divide-slate-800/70"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         BOTTOM FIXED BAR: ADSTERRA 320x50 BANNER SLOT + 5-TAB NAVIGATION
+         ===================================================================== -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-[#070d19]/95 backdrop-blur-md border-t border-slate-800/90">
+      <!-- ADSTERRA_320X50_BANNER_SLOT -->
+      <div id="adsterra-320x50-slot" class="empty:hidden flex items-center justify-center py-1 border-b border-slate-800/60 bg-slate-950"></div>
+
+      <nav class="h-16 grid grid-cols-5 px-1">
+        <button onclick="switchTab('calc')" id="tab-btn-calc" class="flex flex-col items-center justify-center gap-0.5 text-emerald-400 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16" y2="18.01"/>
+          </svg>
+          <span class="text-[10px] font-bold">Calc</span>
+        </button>
+
+        <button onclick="switchTab('profit')" id="tab-btn-profit" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-[10px] font-semibold">Profit</span>
+        </button>
+
+        <button onclick="switchTab('market')" id="tab-btn-market" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+          </svg>
+          <span class="text-[10px] font-semibold">Market</span>
+        </button>
+
+        <button onclick="switchTab('tools')" id="tab-btn-tools" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <span class="text-[10px] font-semibold">Tools</span>
+        </button>
+
+        <button onclick="switchTab('settings')" id="tab-btn-settings" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="text-[10px] font-semibold">Set</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-banner" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 transition-all duration-200">
+      <div id="toast-message" class="px-4 py-2 rounded-full bg-slate-800/95 text-white text-xs font-semibold border border-emerald-500/40 shadow-xl whitespace-nowrap"></div>
+    </div>
+  </div>
+
+  <!-- ADSTERRA SOCIAL BAR SLOT -->
+  <!-- ADSTERRA_SOCIAL_BAR_SLOT -->
+  <div id="adsterra-social-slot" class="hidden"></div>
+
+  <script>
+    /* =======================================================================
+       1. WORLD CURRENCIES & CRYPTO CATALOG
+       ======================================================================= */
+    const FIAT_CATALOG = [
+      { code: 'MMK', name: 'Myanmar Kyat', country: 'Myanmar', flag: '🇲🇲', defaultRate: 4500 },
+      { code: 'USD', name: 'US Dollar', country: 'United States', flag: '🇺🇸', defaultRate: 1 },
+      { code: 'THB', name: 'Thai Baht', country: 'Thailand', flag: '🇹🇭', defaultRate: 34.5 },
+      { code: 'SGD', name: 'Singapore Dollar', country: 'Singapore', flag: '🇸🇬', defaultRate: 1.34 },
+      { code: 'JPY', name: 'Japanese Yen', country: 'Japan', flag: '🇯🇵', defaultRate: 154.0 },
+      { code: 'KRW', name: 'South Korean Won', country: 'South Korea', flag: '🇰🇷', defaultRate: 1395.0 },
+      { code: 'EUR', name: 'Euro', country: 'Eurozone', flag: '🇪🇺', defaultRate: 0.92 },
+      { code: 'GBP', name: 'British Pound', country: 'United Kingdom', flag: '🇬🇧', defaultRate: 0.79 },
+      { code: 'CNY', name: 'Chinese Yuan', country: 'China', flag: '🇨🇳', defaultRate: 7.24 },
+      { code: 'MYR', name: 'Malaysian Ringgit', country: 'Malaysia', flag: '🇲🇾', defaultRate: 4.46 },
+      { code: 'INR', name: 'Indian Rupee', country: 'India', flag: '🇮🇳', defaultRate: 84.4 },
+      { code: 'AUD', name: 'Australian Dollar', country: 'Australia', flag: '🇦🇺', defaultRate: 1.53 },
+      { code: 'CAD', name: 'Canadian Dollar', country: 'Canada', flag: '🇨🇦', defaultRate: 1.39 },
+      { code: 'AED', name: 'UAE Dirham', country: 'United Arab Emirates', flag: '🇦🇪', defaultRate: 3.67 },
+      { code: 'SAR', name: 'Saudi Riyal', country: 'Saudi Arabia', flag: '🇸🇦', defaultRate: 3.75 },
+      { code: 'VND', name: 'Vietnamese Dong', country: 'Vietnam', flag: '🇻🇳', defaultRate: 25400 },
+      { code: 'IDR', name: 'Indonesian Rupiah', country: 'Indonesia', flag: '🇮🇩', defaultRate: 15850 },
+      { code: 'PHP', name: 'Philippine Peso', country: 'Philippines', flag: '🇵🇭', defaultRate: 58.7 },
+      { code: 'HKD', name: 'Hong Kong Dollar', country: 'Hong Kong', flag: '🇭🇰', defaultRate: 7.78 },
+      { code: 'TWD', name: 'New Taiwan Dollar', country: 'Taiwan', flag: '🇹🇼', defaultRate: 32.5 },
+      { code: 'CHF', name: 'Swiss Franc', country: 'Switzerland', flag: '🇨🇭', defaultRate: 0.88 },
+      { code: 'NZD', name: 'New Zealand Dollar', country: 'New Zealand', flag: '🇳🇿', defaultRate: 1.69 },
+      { code: 'RUB', name: 'Russian Ruble', country: 'Russia', flag: '🇷🇺', defaultRate: 99.5 },
+      { code: 'TRY', name: 'Turkish Lira', country: 'Turkey', flag: '🇹🇷', defaultRate: 34.6 },
+      { code: 'BRL', name: 'Brazilian Real', country: 'Brazil', flag: '🇧🇷', defaultRate: 5.8 },
+      { code: 'BDT', name: 'Bangladeshi Taka', country: 'Bangladesh', flag: '🇧🇩', defaultRate: 119.5 },
+      { code: 'PKR', name: 'Pakistani Rupee', country: 'Pakistan', flag: '🇵🇰', defaultRate: 277.8 },
+      { code: 'LAK', name: 'Lao Kip', country: 'Laos', flag: '🇱🇦', defaultRate: 21900 },
+      { code: 'KHR', name: 'Cambodian Riel', country: 'Cambodia', flag: '🇰🇭', defaultRate: 4060 },
+      { code: 'BND', name: 'Brunei Dollar', country: 'Brunei', flag: '🇧🇳', defaultRate: 1.34 },
+      { code: 'QAR', name: 'Qatari Riyal', country: 'Qatar', flag: '🇶🇦', defaultRate: 3.64 },
+      { code: 'KWD', name: 'Kuwaiti Dinar', country: 'Kuwait', flag: '🇰🇼', defaultRate: 0.31 }
+    ];
+
+    const DEFAULT_CRYPTO_CATALOG = [
+      { id: 'bitcoin', code: 'BTC', name: 'Bitcoin', icon: '₿', color: '#f59e0b', priceUsd: 91250.00, change24h: 2.45 },
+      { id: 'ethereum', code: 'ETH', name: 'Ethereum', icon: 'Ξ', color: '#6366f1', priceUsd: 3180.00, change24h: -1.12 },
+      { id: 'tether', code: 'USDT', name: 'Tether', icon: '₮', color: '#10b981', priceUsd: 1.00, change24h: 0.01 },
+      { id: 'solana', code: 'SOL', name: 'Solana', icon: '◎', color: '#14f195', priceUsd: 215.40, change24h: 6.82 },
+      { id: 'binancecoin', code: 'BNB', name: 'BNB', icon: '❖', color: '#eab308', priceUsd: 625.00, change24h: 1.34 },
+      { id: 'ripple', code: 'XRP', name: 'XRP', icon: '✕', color: '#38bdf8', priceUsd: 1.42, change24h: 8.15 },
+      { id: 'usd-coin', code: 'USDC', name: 'USD Coin', icon: '$', color: '#3b82f6', priceUsd: 1.00, change24h: 0.00 },
+      { id: 'the-open-network', code: 'TON', name: 'Toncoin', icon: '💎', color: '#0ea5e9', priceUsd: 5.52, change24h: 1.92 },
+      { id: 'dogecoin', code: 'DOGE', name: 'Dogecoin', icon: 'Ð', color: '#facc15', priceUsd: 0.39, change24h: 4.65 },
+      { id: 'cardano', code: 'ADA', name: 'Cardano', icon: '₳', color: '#60a5fa', priceUsd: 0.88, change24h: 3.12 },
+      { id: 'tron', code: 'TRX', name: 'TRON', icon: '♦', color: '#ef4444', priceUsd: 0.20, change24h: 0.85 },
+      { id: 'avalanche-2', code: 'AVAX', name: 'Avalanche', icon: '▲', color: '#f43f5e', priceUsd: 36.80, change24h: -0.74 },
+      { id: 'chainlink', code: 'LINK', name: 'Chainlink', icon: '⬡', color: '#2563eb', priceUsd: 15.60, change24h: 2.88 },
+      { id: 'polkadot', code: 'DOT', name: 'Polkadot', icon: '●', color: '#ec4899', priceUsd: 6.45, change24h: 1.45 },
+      { id: 'litecoin', code: 'LTC', name: 'Litecoin', icon: 'Ł', color: '#94a3b8', priceUsd: 89.20, change24h: 1.75 },
+      { id: 'sui', code: 'SUI', name: 'Sui', icon: '💧', color: '#38bdf8', priceUsd: 3.45, change24h: 5.40 },
+      { id: 'pepe', code: 'PEPE', name: 'Pepe', icon: '🐸', color: '#22c55e', priceUsd: 0.0000185, change24h: 9.40 },
+      { id: 'near', code: 'NEAR', name: 'NEAR Protocol', icon: 'Ⓝ', color: '#a3e635', priceUsd: 5.85, change24h: 2.15 },
+      { id: 'aptos', code: 'APT', name: 'Aptos', icon: '◈', color: '#2dd4bf', priceUsd: 11.40, change24h: 3.65 }
+    ];
+
+    /* =======================================================================
+       2. APP STATE & STORAGE
+       ======================================================================= */
+    const STORAGE_KEY = 'cryptorate_live_standalone_v1';
+    const DEFAULT_SLOTS = ['USD', 'THB', 'SGD', 'MMK'];
+    const ALLOWED_SYNC_INTERVALS = [5, 15, 30, 60];
+
+    const state = {
+      activeTab: 'calc',
+      lang: 'my', // 'my' | 'en'
+      profitMode: 'roi',
+      activeTool: 'pos',
+      privacyMasked: false,
+      fromCode: 'BTC',
+      toCode: 'MMK',
+      amount: 1,
+      defaultCurrency: 'MMK',
+      decimals: 4,
+      favorites: ['MMK', 'USD', 'THB', 'SGD', 'BTC', 'USDT', 'SOL', 'TON'],
+      comparisonSlots: [...DEFAULT_SLOTS],
+      pinnedWatchlist: ['BTC/MMK', 'USDT/MMK', 'SOL/THB', 'ETH/USD'],
+      priceAlerts: [],
+      triggeredAlerts: [],
+      customP2pEnabled: true,
+      customP2pRates: { MMK: 4500 },
+      autoSyncEnabled: true,
+      syncIntervalSec: 30,
+      syncSecondsLeft: 30,
+      syncInFlight: false,
+      fiatRatesPerUsd: {},
+      cryptoList: JSON.parse(JSON.stringify(DEFAULT_CRYPTO_CATALOG)),
+      dcaEntries: [
+        { id: 1, amountLocal: 500000, buyPriceUsd: 140 },
+        { id: 2, amountLocal: 500000, buyPriceUsd: 185 }
+      ],
+      portfolioHoldings: [
+        { code: 'USDT', qty: 250 },
+        { code: 'SOL', qty: 2.5 }
+      ],
+      historyItems: [],
+      tradeJournal: [],
+      adsConfig: {
+        nativeCode: '',
+        banner320Code: '',
+        socialCode: '',
+        directLink: '',
+        cooldownSec: 30,
+        previewTestMode: false
+      },
+      lastSyncTime: null,
+      isOnlineLive: false,
+      selectorMode: 'from',
+      selectorSlotIdx: null,
+      selectorCategory: 'all',
+      addCountryFilter: 'fiat'
+    };
+
+    const I18N = {
+      my: {
+        brandSub: 'Crypto & World Fiat Calculator',
+        presetsLabel: '⚡ Presets:',
+        fromLabel: 'ပေးမည့် ငွေကြေး / Coin (From)',
+        toLabel: 'ရရှိမည့် ငွေကြေး / Coin (To)',
+        copyLabel: 'Copy',
+        shareLabel: 'Share',
+        targetLabel: '🎯 Target / P2P Rate (1 From = ? To):',
+        clearBtn: 'ရှင်းရန်',
+        targetPlaceholder: 'Optional target rate (ဥပမာ- 4600)',
+        compTitle: '🌍 အခြားနိုင်ငံငွေကြေးများဖြင့် တစ်ပြိုင်နက် နှိုင်းယှဉ်ချက်',
+        compSub: 'Card တစ်ခုချင်းစီကို နှိပ်၍ ကိုယ်စိတ်ကြိုက် ငွေကြေး/Coin ပြောင်းထည့်နိုင်ပါသည်',
+        addSlotBtn: '+ ထည့်ရန်',
+        resetSlotBtn: '↻ မူလ',
+        changeBadge: 'ပြောင်း:',
+        editBtn: 'ပြင်ဆင်ရန်',
+        profitTitle: '📈 ROI, DCA & Compound Calculator',
+        profitSub: 'အမြတ်/အရှုံး၊ DCA ပျမ်းမျှဝယ်စျေး နှင့် Reinvest Compound တွက်ချက်ပါ',
+        tabRoi: 'ROI / Profit',
+        tabDca: 'DCA Avg',
+        tabCompound: 'Compound',
+        setTitle: '⚙️ Settings, Sync, Portfolio & Ads',
+        setSub: 'Language, Auto-Sync, P2P Rate, Portfolio, Journal, Backup & Adsterra',
+        langTitle: '🌐 App Language / ဘာသာစကား',
+        langDesc: 'စာသားများကို မြန်မာ (သို့မဟုတ်) English သို့ ပြောင်းလဲပါ',
+        syncTitle: '🔄 Auto-Sync & Polling Interval',
+        syncDesc: 'Auto ON/OFF ပြောင်းနိုင်ပြီး Refresh ခလုတ်ဖြင့်လည်း ကိုယ်တိုင်ဆွဲနိုင်သည်',
+        defCurrLabel: '🌍 မူရင်း နိုင်ငံငွေကြေး (Default Currency)',
+        selModalTitle: 'ငွေကြေး သို့မဟုတ် Coin ရွေးချယ်ပါ',
+        selSearchPlaceholder: 'နိုင်ငံအမည်၊ ငွေကြေးကုဒ် (MMK, THB, BTC, SOL)...',
+        catAll: 'အားလုံး',
+        catFav: '★ မှတ်ထား',
+        catCrypto: 'Crypto',
+        catFiat: 'နိုင်ငံငွေ',
+        addModalTitle: '🌍 နိုင်ငံ / ငွေကြေး ရွေးချယ်ထည့်ရန်',
+        addModalSub: 'ထည့်ချင်သော နိုင်ငံငွေကြေး သို့မဟုတ် Coin ကို နှိပ်ပါ',
+        addSearchPlaceholder: 'နိုင်ငံ သို့မဟုတ် ငွေကြေး ရှာရန် (Thailand, THB, JPY, BTC)...',
+        filterFiat: '🌍 နိုင်ငံငွေ',
+        filterCrypto: '🪙 Crypto',
+        filterAll: 'အားလုံး',
+        alreadyInGrid: 'ရှိပြီးသား',
+        addAction: '+ ထည့်',
+        toastAddedSlot: (code) => `✔ (${code}) ကို နှိုင်းယှဉ်ချက်ထဲ ထည့်ပြီးပါပြီ`,
+        toastMaxSlots: '⚠️ Slot အများဆုံး ၁၀ ခုအထိသာ ထည့်နိုင်ပါသည်',
+        toastResetSlots: '↻ မူလ Slot များသို့ ပြန်ပြောင်းပြီးပါပြီ',
+        toastLangChanged: (l) => l === 'en' ? '🌐 Switched to English' : '🌐 မြန်မာဘာသာသို့ ပြောင်းပြီးပါပြီ',
+        alertBannerTitle: '🔔 Target Price Alert ရောက်ရှိပါပြီ!',
+        alertBannerClose: 'ပိတ်ရန်'
+      },
+      en: {
+        brandSub: 'Crypto & World Fiat Calculator',
+        presetsLabel: '⚡ Presets:',
+        fromLabel: 'From Currency / Coin',
+        toLabel: 'To Currency / Coin',
+        copyLabel: 'Copy',
+        shareLabel: 'Share',
+        targetLabel: '🎯 Target / P2P Rate (1 From = ? To):',
+        clearBtn: 'Clear',
+        targetPlaceholder: 'Optional target rate (e.g. 4600)',
+        compTitle: '🌍 Multi-Currency Comparison Grid',
+        compSub: 'Tap any card to swap, or tap + Add to pick any country/coin',
+        addSlotBtn: '+ Add',
+        resetSlotBtn: '↻ Reset',
+        changeBadge: 'Change:',
+        editBtn: 'Edit',
+        profitTitle: '📈 ROI, DCA & Compound Calculator',
+        profitSub: 'Calculate profit/loss, DCA average entry, and compounding returns',
+        tabRoi: 'ROI / Profit',
+        tabDca: 'DCA Avg',
+        tabCompound: 'Compound',
+        setTitle: '⚙️ Settings, Sync, Portfolio & Ads',
+        setSub: 'Language, Auto-Sync, P2P Rate, Portfolio, Journal, Backup & Adsterra',
+        langTitle: '🌐 App Language / ဘာသာစကား',
+        langDesc: 'Switch all labels and menus between English and Burmese',
+        syncTitle: '🔄 Auto-Sync & Polling Interval',
+        syncDesc: 'Toggle Auto ON/OFF or tap Refresh for manual updates (5s, 15s, 30s, 60s)',
+        defCurrLabel: '🌍 Default Currency',
+        selModalTitle: 'Select Currency or Coin',
+        selSearchPlaceholder: 'Search country, currency code (MMK, THB, BTC, SOL)...',
+        catAll: 'All',
+        catFav: '★ Saved',
+        catCrypto: 'Crypto',
+        catFiat: 'Countries',
+        addModalTitle: '🌍 Pick Country / Currency to Add',
+        addModalSub: 'Search and tap any country currency or coin to add',
+        addSearchPlaceholder: 'Search country or currency (Thailand, THB, JPY, BTC)...',
+        filterFiat: '🌍 Countries',
+        filterCrypto: '🪙 Crypto',
+        filterAll: 'All',
+        alreadyInGrid: 'Added',
+        addAction: '+ Add',
+        toastAddedSlot: (code) => `✔ Added (${code}) to comparison grid`,
+        toastMaxSlots: '⚠️ Maximum of 10 comparison slots reached',
+        toastResetSlots: '↻ Comparison grid reset to default',
+        toastLangChanged: (l) => l === 'en' ? '🌐 Switched to English' : '🌐 မြန်မာဘာသာသို့ ပြောင်းပြီးပါပြီ',
+        alertBannerTitle: '🔔 Target Price Alert Triggered!',
+        alertBannerClose: 'Dismiss'
+      }
+    };
+
+    function t(key) {
+      const pack = I18N[state.lang] || I18N.my;
+      return pack[key] !== undefined ? pack[key] : (I18N.my[key] ?? key);
+    }
+
+    function setLanguage(lang, showMsg = true) {
+      state.lang = lang === 'en' ? 'en' : 'my';
+      document.documentElement.lang = state.lang;
+      persistState();
+      applyLanguageToDom();
+      refreshAllViews();
+      if (showMsg) showToast(t('toastLangChanged')(state.lang));
+    }
+
+    function toggleLanguage() {
+      setLanguage(state.lang === 'my' ? 'en' : 'my', true);
+    }
+
+    function applyLanguageToDom() {
+      const isEn = state.lang === 'en';
+      document.getElementById('header-lang-label').textContent = isEn ? 'မြန်မာ' : 'EN';
+      document.getElementById('lang-opt-en').className = isEn
+        ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+      document.getElementById('lang-opt-my').className = !isEn
+        ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setPlaceholder = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      };
+
+      setText('brand-subtitle', t('brandSub'));
+      setText('alert-banner-title', t('alertBannerTitle'));
+      setText('alert-banner-close', t('alertBannerClose'));
+      setText('calc-presets-label', t('presetsLabel'));
+      setText('calc-custom-rate-edit', t('editBtn'));
+      setText('calc-from-label', t('fromLabel'));
+      setText('calc-to-label', t('toLabel'));
+      setText('calc-copy-label', t('copyLabel'));
+      setText('calc-share-label', t('shareLabel'));
+      setText('calc-target-label', t('targetLabel'));
+      setText('calc-target-clear-btn', t('clearBtn'));
+      setPlaceholder('calc-target-rate-input', t('targetPlaceholder'));
+
+      setText('comp-grid-title', t('compTitle'));
+      setText('comp-grid-subtitle', t('compSub'));
+      setText('btn-add-comp-slot', t('addSlotBtn'));
+      setText('btn-reset-comp-slot', t('resetSlotBtn'));
+
+      setText('profit-main-title', t('profitTitle'));
+      setText('profit-main-subtitle', t('profitSub'));
+      setText('profit-tab-roi', t('tabRoi'));
+      setText('profit-tab-dca', t('tabDca'));
+      setText('profit-tab-compound', t('tabCompound'));
+
+      setText('set-main-title', t('setTitle'));
+      setText('set-main-subtitle', t('setSub'));
+      setText('set-lang-title', t('langTitle'));
+      setText('set-lang-desc', t('langDesc'));
+      setText('set-sync-title', t('syncTitle'));
+      setText('set-sync-desc', t('syncDesc'));
+      setText('set-def-curr-label', t('defCurrLabel'));
+
+      setText('selector-modal-title', t('selModalTitle'));
+      setPlaceholder('selector-search-input', t('selSearchPlaceholder'));
+      setText('sel-cat-all', t('catAll'));
+      setText('sel-cat-favorites', t('catFav'));
+      setText('sel-cat-crypto', t('catCrypto'));
+      setText('sel-cat-fiat', t('catFiat'));
+
+      setText('add-country-modal-title', t('addModalTitle'));
+      setText('add-country-modal-subtitle', t('addModalSub'));
+      setPlaceholder('add-country-search-input', t('addSearchPlaceholder'));
+      setText('add-filter-fiat', t('filterFiat'));
+      setText('add-filter-crypto', t('filterCrypto'));
+      setText('add-filter-all', t('filterAll'));
+    }
+
+    FIAT_CATALOG.forEach(f => {
+      state.fiatRatesPerUsd[f.code] = f.defaultRate;
+    });
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
+          fromCode: state.fromCode,
+          toCode: state.toCode,
+          defaultCurrency: state.defaultCurrency,
+          decimals: state.decimals,
+          favorites: state.favorites,
+          comparisonSlots: state.comparisonSlots,
+          pinnedWatchlist: state.pinnedWatchlist,
+          priceAlerts: state.priceAlerts,
+          customP2pEnabled: state.customP2pEnabled,
+          customP2pRates: state.customP2pRates,
+          autoSyncEnabled: state.autoSyncEnabled,
+          syncIntervalSec: state.syncIntervalSec,
+          fiatRatesPerUsd: state.fiatRatesPerUsd,
+          cryptoList: state.cryptoList,
+          dcaEntries: state.dcaEntries,
+          portfolioHoldings: state.portfolioHoldings,
+          historyItems: state.historyItems,
+          tradeJournal: state.tradeJournal,
+          adsConfig: state.adsConfig,
+          lastSyncTime: state.lastSyncTime
+        }));
+      } catch (err) {
+        console.warn('Storage save warning:', err);
+      }
+    }
+
+    function restoreState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.lang === 'en' || data.lang === 'my') state.lang = data.lang;
+        if (data.fromCode) state.fromCode = data.fromCode;
+        if (data.toCode) state.toCode = data.toCode;
+        if (data.defaultCurrency) state.defaultCurrency = data.defaultCurrency;
+        if (data.decimals) state.decimals = data.decimals;
+        if (Array.isArray(data.favorites)) state.favorites = data.favorites;
+        if (Array.isArray(data.comparisonSlots) && data.comparisonSlots.length) state.comparisonSlots = data.comparisonSlots;
+        if (Array.isArray(data.pinnedWatchlist)) state.pinnedWatchlist = data.pinnedWatchlist;
+        if (Array.isArray(data.priceAlerts)) state.priceAlerts = data.priceAlerts;
+        if (typeof data.customP2pEnabled === 'boolean') state.customP2pEnabled = data.customP2pEnabled;
+        if (data.customP2pRates) state.customP2pRates = { ...state.customP2pRates, ...data.customP2pRates };
+        if (typeof data.autoSyncEnabled === 'boolean') state.autoSyncEnabled = data.autoSyncEnabled;
+        if (ALLOWED_SYNC_INTERVALS.includes(Number(data.syncIntervalSec))) {
+          state.syncIntervalSec = Number(data.syncIntervalSec);
+          state.syncSecondsLeft = state.syncIntervalSec;
+        }
+        if (data.fiatRatesPerUsd) state.fiatRatesPerUsd = { ...state.fiatRatesPerUsd, ...data.fiatRatesPerUsd };
+        if (Array.isArray(data.cryptoList) && data.cryptoList.length) state.cryptoList = data.cryptoList;
+        if (Array.isArray(data.dcaEntries) && data.dcaEntries.length) state.dcaEntries = data.dcaEntries;
+        if (Array.isArray(data.portfolioHoldings)) state.portfolioHoldings = data.portfolioHoldings;
+        if (Array.isArray(data.historyItems)) state.historyItems = data.historyItems;
+        if (Array.isArray(data.tradeJournal)) state.tradeJournal = data.tradeJournal;
+        if (data.adsConfig) state.adsConfig = { ...state.adsConfig, ...data.adsConfig };
+        if (data.lastSyncTime) state.lastSyncTime = data.lastSyncTime;
+      } catch (err) {
+        console.warn('Storage restore warning:', err);
+      }
+    }
+
+    /* =======================================================================
+       3. UNIFIED ASSET ENGINE & FORMATTING
+       ======================================================================= */
+    function getUnifiedAssets() {
+      const cryptos = state.cryptoList.map(c => ({
+        kind: 'crypto',
+        code: c.code,
+        name: c.name,
+        sub: 'Cryptocurrency',
+        icon: c.icon,
+        color: c.color,
+        usdValue: c.priceUsd,
+        change24h: c.change24h,
+        isCustom: false
+      }));
+
+      const fiats = FIAT_CATALOG.map(f => {
+        const hasCustom = state.customP2pEnabled && (state.customP2pRates[f.code] > 0);
+        const ratePerUsd = hasCustom ? state.customP2pRates[f.code] : (state.fiatRatesPerUsd[f.code] || f.defaultRate);
+        return {
+          kind: 'fiat',
+          code: f.code,
+          name: f.name,
+          sub: f.country,
+          icon: f.flag,
+          usdValue: 1 / ratePerUsd,
+          ratePerUsd: ratePerUsd,
+          isCustom: hasCustom
+        };
+      });
+
+      return [...cryptos, ...fiats];
+    }
+
+    function getAsset(code) {
+      const list = getUnifiedAssets();
+      return list.find(a => a.code === code) || list[0];
+    }
+
+    function formatVal(num, maxDec = state.decimals) {
+      if (!isFinite(num) || isNaN(num)) return '0.00';
+      if (num === 0) return '0.00';
+      const abs = Math.abs(num);
+      let dec = maxDec;
+      if (abs >= 1000) dec = Math.min(2, maxDec);
+      else if (abs >= 1) dec = Math.min(4, maxDec);
+      else dec = Math.max(4, maxDec);
+
+      return num.toLocaleString('en-US', {
+        minimumFractionDigits: abs >= 1000 ? 2 : Math.min(2, dec),
+        maximumFractionDigits: dec
+      });
+    }
+
+    function maskIfPrivate(formattedText) {
+      return state.privacyMasked ? '****' : formattedText;
+    }
+
+    function togglePrivacyMask() {
+      state.privacyMasked = !state.privacyMasked;
+      document.getElementById('privacy-icon').textContent = state.privacyMasked ? '🙈' : '👁️';
+      refreshAllViews();
+      showToast(state.privacyMasked ? 'Privacy Mask ON (****)' : 'Privacy Mask OFF');
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast-banner');
+      const msg = document.getElementById('toast-message');
+      msg.textContent = text;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    /* =======================================================================
+       4. LIVE API SYNC + AUTO ON/OFF + INTERVALS + OFFLINE CACHE
+       ======================================================================= */
+    function updateSyncUiControls() {
+      const btn = document.getElementById('btn-autosync-toggle');
+      const knob = document.getElementById('knob-autosync-toggle');
+      if (btn && knob) {
+        if (state.autoSyncEnabled) {
+          btn.className = 'w-12 h-6 rounded-full bg-emerald-500 p-1 transition-colors flex items-center shrink-0';
+          knob.className = 'w-4 h-4 rounded-full bg-white transition-transform translate-x-6';
+        } else {
+          btn.className = 'w-12 h-6 rounded-full bg-slate-700 p-1 transition-colors flex items-center shrink-0';
+          knob.className = 'w-4 h-4 rounded-full bg-white transition-transform translate-x-0';
+        }
+      }
+
+      ALLOWED_SYNC_INTERVALS.forEach(sec => {
+        const el = document.getElementById(`sync-int-${sec}`);
+        if (!el) return;
+        if (sec === state.syncIntervalSec) {
+          el.className = 'py-2 rounded-xl bg-emerald-500/20 border border-emerald-500 text-xs font-mono font-extrabold text-emerald-300 transition';
+        } else {
+          el.className = 'py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-slate-300 transition';
+        }
+      });
+
+      updateSyncCountdownLabel();
+    }
+
+    function updateSyncCountdownLabel() {
+      const cdEl = document.getElementById('set-auto-sync-countdown');
+      if (!cdEl) return;
+      if (!state.autoSyncEnabled) {
+        cdEl.textContent = 'Auto: OFF (Manual)';
+        cdEl.className = 'text-amber-300';
+      } else if (!navigator.onLine) {
+        cdEl.textContent = 'Offline Cache';
+        cdEl.className = 'text-amber-300';
+      } else {
+        cdEl.textContent = `Auto (${state.syncIntervalSec}s): ${state.syncSecondsLeft}s`;
+        cdEl.className = 'text-emerald-400';
+      }
+    }
+
+    function toggleAutoSyncEnabled() {
+      state.autoSyncEnabled = !state.autoSyncEnabled;
+      state.syncSecondsLeft = state.syncIntervalSec;
+      persistState();
+      updateSyncUiControls();
+      showToast(state.autoSyncEnabled ? `Auto-Sync ON (${state.syncIntervalSec}s)` : 'Auto-Sync OFF (Manual Refresh)');
+    }
+
+    function setSyncIntervalSeconds(sec) {
+      if (!ALLOWED_SYNC_INTERVALS.includes(sec)) return;
+      state.syncIntervalSec = sec;
+      state.syncSecondsLeft = sec;
+      persistState();
+      updateSyncUiControls();
+      showToast(`Polling interval set to ${sec}s`);
+    }
+
+    async function syncMarketRates(manual = false) {
+      if (state.syncInFlight) {
+        if (manual) showToast('⏳ Sync in progress...');
+        return;
+      }
+      state.syncInFlight = true;
+
+      const spinner = document.getElementById('sync-spinner');
+      const badge = document.getElementById('connection-badge');
+      const dot = document.getElementById('connection-dot');
+      const label = document.getElementById('connection-label');
+
+      if (spinner) spinner.classList.add('animate-spin');
+
+      try {
+        const [cryptoResp, fiatResp] = await Promise.allSettled([
+          fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=25&page=1&sparkline=false'),
+          fetch('https://open.er-api.com/v6/latest/USD')
+        ]);
+
+        let anySuccess = false;
+
+        if (cryptoResp.status === 'fulfilled' && cryptoResp.value.ok) {
+          const coins = await cryptoResp.value.json();
+          if (Array.isArray(coins) && coins.length) {
+            const byCode = {};
+            state.cryptoList.forEach(c => { byCode[c.code] = c; });
+            coins.forEach(item => {
+              const sym = item.symbol.toUpperCase();
+              if (byCode[sym]) {
+                byCode[sym].priceUsd = item.current_price;
+                byCode[sym].change24h = item.price_change_percentage_24h || 0;
+              } else {
+                state.cryptoList.push({
+                  id: item.id,
+                  code: sym,
+                  name: item.name,
+                  icon: sym.slice(0, 1),
+                  color: '#10b981',
+                  priceUsd: item.current_price,
+                  change24h: item.price_change_percentage_24h || 0
+                });
+              }
+            });
+            anySuccess = true;
+          }
+        }
+
+        if (fiatResp.status === 'fulfilled' && fiatResp.value.ok) {
+          const fJson = await fiatResp.value.json();
+          if (fJson && fJson.rates) {
+            Object.keys(fJson.rates).forEach(k => {
+              state.fiatRatesPerUsd[k] = fJson.rates[k];
+            });
+            anySuccess = true;
+          }
+        }
+
+        if (anySuccess) {
+          state.isOnlineLive = true;
+          state.lastSyncTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          state.syncSecondsLeft = state.syncIntervalSec;
+          persistState();
+          badge.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+          label.textContent = 'Live';
+          if (manual) showToast('✔ Live rates updated');
+        } else {
+          throw new Error('Fallback to cached/default rates');
+        }
+      } catch (e) {
+        state.isOnlineLive = false;
+        state.syncSecondsLeft = state.syncIntervalSec;
+        badge.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        label.textContent = 'Cache';
+        if (manual) showToast('⚡ Using cached/fallback rates');
+      } finally {
+        state.syncInFlight = false;
+        if (spinner) spinner.classList.remove('animate-spin');
+        updateSyncCountdownLabel();
+        evaluatePriceAlerts();
+        refreshAllViews();
+      }
+    }
+
+    function triggerManualSync() {
+      syncMarketRates(true);
+    }
+
+    function startAutoSyncTimer() {
+      setInterval(() => {
+        if (!state.autoSyncEnabled) {
+          updateSyncCountdownLabel();
+          return;
+        }
+        if (state.syncSecondsLeft > 1) {
+          state.syncSecondsLeft -= 1;
+        } else {
+          state.syncSecondsLeft = state.syncIntervalSec;
+          if (navigator.onLine && !state.syncInFlight) {
+            syncMarketRates(false);
+          }
+        }
+        updateSyncCountdownLabel();
+      }, 1000);
+    }
+
+    /* =======================================================================
+       5. TAB NAVIGATION & SELECTOR MODAL
+       ======================================================================= */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['calc', 'profit', 'market', 'tools', 'settings'].forEach(t => {
+        const panel = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('text-emerald-400');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('text-emerald-400');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSelectorModal(mode, slotIdx = null) {
+      state.selectorMode = mode;
+      state.selectorSlotIdx = slotIdx;
+      const sub = document.getElementById('selector-modal-subtitle');
+      if (mode === 'from') sub.textContent = 'From Currency / Coin';
+      else if (mode === 'to') sub.textContent = 'To Currency / Coin';
+      else sub.textContent = `Comparison Slot #${(slotIdx ?? 0) + 1}`;
+
+      document.getElementById('selector-search-input').value = '';
+      document.getElementById('selector-modal').classList.remove('hidden');
+      renderSelectorModalList();
+    }
+
+    function closeSelectorModal() {
+      state.selectorSlotIdx = null;
+      document.getElementById('selector-modal').classList.add('hidden');
+    }
+
+    function setSelectorCategory(cat) {
+      state.selectorCategory = cat;
+      ['all', 'favorites', 'crypto', 'fiat'].forEach(c => {
+        const btn = document.getElementById(`sel-cat-${c}`);
+        if (c === cat) {
+          btn.className = 'py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950';
+        } else {
+          btn.className = 'py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800';
+        }
+      });
+      renderSelectorModalList();
+    }
+
+    function toggleFavoriteCode(event, code) {
+      event.stopPropagation();
+      const idx = state.favorites.indexOf(code);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(code);
+      persistState();
+      renderSelectorModalList();
+    }
+
+    function pickAssetFromModal(code) {
+      if (state.selectorMode === 'from') state.fromCode = code;
+      else if (state.selectorMode === 'to') state.toCode = code;
+      else if (state.selectorMode === 'slot' && state.selectorSlotIdx !== null) {
+        state.comparisonSlots[state.selectorSlotIdx] = code;
+      }
+      persistState();
+      closeSelectorModal();
+      updateConverterView();
+    }
+
+    function buildSelectorRowHtml(item) {
+      const isFav = state.favorites.includes(item.code);
+      const rateStr = item.kind === 'crypto'
+        ? `1 ${item.code} = $${formatVal(item.usdValue, 2)}`
+        : `1 USD = ${formatVal(item.ratePerUsd, 2)} ${item.code}`;
+
+      return `
+        <div onclick="pickAssetFromModal('${item.code}')" class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-900/75 px-2 rounded-xl transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button onclick="toggleFavoriteCode(event, '${item.code}')" class="text-base ${isFav ? 'text-amber-400' : 'text-slate-600'}">${isFav ? '★' : '☆'}</button>
+            <span class="text-2xl leading-none shrink-0">${item.icon}</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-bold text-white">${item.code}</span>
+                ${item.isCustom ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">P2P</span>' : ''}
+              </div>
+              <p class="text-[11px] text-slate-400 truncate">${item.name} • ${item.sub}</p>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-slate-300 shrink-0">${rateStr}</span>
+        </div>
+      `;
+    }
+
+    function renderSelectorModalList() {
+      const q = document.getElementById('selector-search-input').value.trim().toLowerCase();
+      const all = getUnifiedAssets();
+      const matches = (a) => !q ||
+        a.code.toLowerCase().includes(q) ||
+        a.name.toLowerCase().includes(q) ||
+        a.sub.toLowerCase().includes(q);
+
+      const container = document.getElementById('selector-list-container');
+
+      if (state.selectorCategory === 'all') {
+        const cryptos = all.filter(a => a.kind === 'crypto' && matches(a));
+        const fiats = all.filter(a => a.kind === 'fiat' && matches(a));
+
+        if (!cryptos.length && !fiats.length) {
+          container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">No matching currencies or coins</div>`;
+          return;
+        }
+
+        let html = '';
+        if (cryptos.length) {
+          html += `<div class="pt-2 pb-1 px-2 text-[11px] font-extrabold text-emerald-400 uppercase tracking-wider">🪙 Cryptocurrencies (${cryptos.length})</div>`;
+          html += cryptos.map(buildSelectorRowHtml).join('');
+        }
+        if (fiats.length) {
+          html += `
+            <div class="mt-3 pt-3 pb-1 px-2 border-t-2 border-slate-800 flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider">🌍 World Country Currencies (${fiats.length})</span>
+              <span class="text-[10px] text-slate-400">Fiat</span>
+            </div>
+          `;
+          html += fiats.map(buildSelectorRowHtml).join('');
+        }
+        container.innerHTML = html;
+        return;
+      }
+
+      let filtered = all.filter(matches);
+      if (state.selectorCategory === 'favorites') filtered = filtered.filter(a => state.favorites.includes(a.code));
+      else if (state.selectorCategory === 'crypto') filtered = filtered.filter(a => a.kind === 'crypto');
+      else if (state.selectorCategory === 'fiat') filtered = filtered.filter(a => a.kind === 'fiat');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">No matching currencies or coins</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(buildSelectorRowHtml).join('');
+    }
+
+    /* =======================================================================
+       6. MAIN CONVERTER + TARGET RATE + CUSTOMIZABLE COMPARISON GRID
+       ======================================================================= */
+    function applyPresetPair(fromCode, toCode) {
+      state.fromCode = fromCode;
+      state.toCode = toCode;
+      persistState();
+      updateConverterView();
+      showToast(`${fromCode} → ${toCode}`);
+    }
+
+    function setCalcAmount(val) {
+      document.getElementById('calc-amount-input').value = val;
+      updateConverterView();
+    }
+
+    let rotatedFlag = false;
+    function swapConverterSides() {
+      rotatedFlag = !rotatedFlag;
+      document.getElementById('btn-swap-sides').classList.toggle('is-rotated', rotatedFlag);
+      const tmp = state.fromCode;
+      state.fromCode = state.toCode;
+      state.toCode = tmp;
+      persistState();
+      updateConverterView();
+    }
+
+    function clearTargetRate() {
+      document.getElementById('calc-target-rate-input').value = '';
+      updateConverterView();
+    }
+
+    function updateConverterView() {
+      const amtRaw = parseFloat(document.getElementById('calc-amount-input').value);
+      state.amount = isNaN(amtRaw) ? 0 : amtRaw;
+
+      const fromA = getAsset(state.fromCode);
+      const toA = getAsset(state.toCode);
+
+      document.getElementById('calc-from-icon').textContent = fromA.icon;
+      document.getElementById('calc-from-code').textContent = fromA.code;
+      document.getElementById('calc-from-name').textContent = fromA.name;
+
+      document.getElementById('calc-to-icon').textContent = toA.icon;
+      document.getElementById('calc-to-code').textContent = toA.code;
+      document.getElementById('calc-to-name').textContent = toA.name;
+
+      const usdTotal = state.amount * fromA.usdValue;
+      const converted = usdTotal / toA.usdValue;
+      const unitRate = fromA.usdValue / toA.usdValue;
+
+      document.getElementById('calc-from-usd-hint').textContent = `≈ $${maskIfPrivate(formatVal(usdTotal, 2))} USD`;
+      document.getElementById('calc-to-result').textContent = maskIfPrivate(formatVal(converted));
+      document.getElementById('calc-unit-rate').textContent = `1 ${fromA.code} = ${formatVal(unitRate)} ${toA.code}`;
+
+      const indEl = document.getElementById('calc-custom-rate-indicator');
+      if (state.customP2pEnabled && (fromA.isCustom || toA.isCustom)) {
+        const cCode = fromA.isCustom ? fromA.code : toA.code;
+        document.getElementById('calc-custom-rate-text').textContent = `⚡ Custom P2P Rate: 1 USD = ${state.customP2pRates[cCode].toLocaleString()} ${cCode}`;
+        indEl.classList.remove('hidden');
+      } else {
+        indEl.classList.add('hidden');
+      }
+
+      const targetVal = parseFloat(document.getElementById('calc-target-rate-input').value);
+      const targetOut = document.getElementById('calc-target-output');
+      const targetBadge = document.getElementById('calc-target-diff-badge');
+      if (targetVal > 0 && unitRate > 0) {
+        const targetResult = state.amount * targetVal;
+        const diffPct = ((targetVal - unitRate) / unitRate) * 100;
+        targetOut.classList.remove('hidden');
+        targetOut.textContent = `Target Result: ${maskIfPrivate(formatVal(targetResult))} ${toA.code}`;
+        targetBadge.textContent = `${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(2)}%`;
+        targetBadge.className = `text-[11px] font-mono font-bold shrink-0 ${diffPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      } else {
+        targetOut.classList.add('hidden');
+        targetBadge.textContent = '--';
+        targetBadge.className = 'text-[11px] font-mono font-bold text-slate-500 shrink-0';
+      }
+
+      renderComparisonGrid(usdTotal);
+    }
+
+    function renderComparisonGrid(usdTotal) {
+      const grid = document.getElementById('comparison-grid');
+      grid.innerHTML = state.comparisonSlots.map((code, idx) => {
+        const asset = getAsset(code);
+        const val = usdTotal / asset.usdValue;
+        const canDel = state.comparisonSlots.length > 2;
+        return `
+          <div onclick="openSelectorModal('slot', ${idx})" class="cursor-pointer rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 p-3 transition active:scale-98 flex flex-col justify-between gap-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-base shrink-0">${asset.icon}</span>
+                <span class="text-xs font-extrabold text-white truncate">${asset.code}</span>
+                ${asset.isCustom ? '<span class="text-[9px] font-mono px-1 rounded bg-amber-500/20 text-amber-300 shrink-0">P2P</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-semibold">${t('changeBadge')}</span>
+                ${canDel ? `<button onclick="deleteComparisonSlot(event, ${idx})" class="text-[10px] px-1 py-0.5 rounded bg-rose-500/15 text-rose-300 hover:bg-rose-500/30">✕</button>` : ''}
+              </div>
+            </div>
+            <div class="text-sm font-extrabold text-emerald-300 truncate">${maskIfPrivate(formatVal(val, 2))}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddComparisonPicker() {
+      if (state.comparisonSlots.length >= 10) {
+        showToast(t('toastMaxSlots'));
+        return;
+      }
+      document.getElementById('add-country-search-input').value = '';
+      document.getElementById('add-country-slot-counter').textContent = `${state.comparisonSlots.length}/10`;
+      setAddCountryFilter('fiat');
+      document.getElementById('add-country-modal').classList.remove('hidden');
+    }
+
+    function closeAddCountryModal() {
+      document.getElementById('add-country-modal').classList.add('hidden');
+    }
+
+    function setAddCountryFilter(filterType) {
+      state.addCountryFilter = filterType;
+      ['fiat', 'crypto', 'all'].forEach(f => {
+        const btn = document.getElementById(`add-filter-${f}`);
+        if (f === filterType) {
+          btn.className = 'py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950';
+        } else {
+          btn.className = 'py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800';
+        }
+      });
+      renderAddCountryModalList();
+    }
+
+    function renderAddCountryModalList() {
+      const q = document.getElementById('add-country-search-input').value.trim().toLowerCase();
+      const container = document.getElementById('add-country-list-container');
+      document.getElementById('add-country-slot-counter').textContent = `${state.comparisonSlots.length}/10`;
+
+      let items = getUnifiedAssets();
+      if (state.addCountryFilter === 'fiat') items = items.filter(a => a.kind === 'fiat');
+      else if (state.addCountryFilter === 'crypto') items = items.filter(a => a.kind === 'crypto');
+
+      if (q) {
+        items = items.filter(a =>
+          a.code.toLowerCase().includes(q) ||
+          a.name.toLowerCase().includes(q) ||
+          a.sub.toLowerCase().includes(q)
+        );
+      }
+
+      if (!items.length) {
+        container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">No matching country or currency found</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const alreadyAdded = state.comparisonSlots.includes(item.code);
+        const rateHint = item.kind === 'fiat'
+          ? `1 USD = ${formatVal(item.ratePerUsd, 2)} ${item.code}`
+          : `1 ${item.code} = $${formatVal(item.usdValue, 2)}`;
+
+        return `
+          <div onclick="confirmAddComparisonCode('${item.code}')" class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-900/75 px-2 rounded-xl transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl leading-none shrink-0">${item.icon}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-white">${item.code}</span>
+                  ${item.isCustom ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">P2P</span>' : ''}
+                </div>
+                <p class="text-[11px] text-slate-400 truncate">${item.sub} • ${item.name}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">${rateHint}</span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${alreadyAdded ? 'bg-slate-800 text-slate-400' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'}">
+                ${alreadyAdded ? t('alreadyInGrid') : t('addAction')}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function confirmAddComparisonCode(code) {
+      if (state.comparisonSlots.length >= 10) {
+        showToast(t('toastMaxSlots'));
+        return;
+      }
+      state.comparisonSlots.push(code);
+      persistState();
+      closeAddCountryModal();
+      updateConverterView();
+      showToast(t('toastAddedSlot')(code));
+    }
+
+    function deleteComparisonSlot(ev, idx) {
+      ev.stopPropagation();
+      if (state.comparisonSlots.length <= 2) return;
+      state.comparisonSlots.splice(idx, 1);
+      persistState();
+      updateConverterView();
+    }
+
+    function resetComparisonSlots() {
+      state.comparisonSlots = [...DEFAULT_SLOTS];
+      persistState();
+      updateConverterView();
+      showToast(t('toastResetSlots'));
+    }
+
+    function buildFormattedShareText() {
+      const fromA = getAsset(state.fromCode);
+      const toA = getAsset(state.toCode);
+      const resStr = document.getElementById('calc-to-result').textContent.trim();
+      const rateStr = document.getElementById('calc-unit-rate').textContent.trim();
+      return `🪙 CryptoRate Live\n${state.amount} ${fromA.code} = ${resStr} ${toA.code}\nRate: ${rateStr}`;
+    }
+
+    function copyConverterSummary() {
+      const text = buildFormattedShareText();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+
+      addHistoryEntry('converter', `${state.amount} ${state.fromCode} → ${document.getElementById('calc-to-result').textContent.trim()} ${state.toCode}`, {
+        fromCode: state.fromCode,
+        toCode: state.toCode,
+        amount: state.amount
+      });
+      showToast('✔ Copied');
+    }
+
+    function shareConverterSummary() {
+      const text = buildFormattedShareText();
+      if (navigator.share) {
+        navigator.share({ title: 'CryptoRate Live', text }).catch(() => {});
+      } else {
+        copyConverterSummary();
+      }
+    }
+
+    /* =======================================================================
+       7. PROFIT / ROI, DCA & COMPOUND CALCULATORS
+       ======================================================================= */
+    function setProfitMode(mode) {
+      state.profitMode = mode;
+      ['roi', 'dca', 'compound'].forEach(m => {
+        const btn = document.getElementById(`profit-tab-${m}`);
+        const panel = document.getElementById(`profit-mode-${m}`);
+        if (m === mode) {
+          btn.className = 'py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+          panel.classList.add('hidden');
+        }
+      });
+      if (mode === 'dca') {
+        renderDcaRows();
+        calculateDcaView();
+      } else if (mode === 'compound') {
+        calculateCompoundView();
+      } else {
+        calculateRoiView();
+      }
+    }
+
+    function onRoiCoinChanged() {
+      fillRoiWithLivePrice();
+    }
+
+    function fillRoiWithLivePrice() {
+      const code = document.getElementById('roi-coin-select').value;
+      const coin = getAsset(code);
+      document.getElementById('roi-buy-input').value = coin.usdValue;
+      document.getElementById('roi-sell-input').value = +(coin.usdValue * 1.25).toFixed(4);
+      calculateRoiView();
+    }
+
+    function setRoiFee(f) {
+      document.getElementById('roi-fee-input').value = f;
+      calculateRoiView();
+    }
+
+    function calculateRoiView() {
+      const coinCode = document.getElementById('roi-coin-select').value || 'SOL';
+      const fiatCode = document.getElementById('roi-fiat-select').value || state.defaultCurrency;
+      const fiatAsset = getAsset(fiatCode);
+      document.getElementById('roi-fiat-suffix').textContent = fiatCode;
+
+      const invLocal = parseFloat(document.getElementById('roi-investment-input').value) || 0;
+      const buyUsd = parseFloat(document.getElementById('roi-buy-input').value) || 0;
+      const sellUsd = parseFloat(document.getElementById('roi-sell-input').value) || 0;
+      const feePct = parseFloat(document.getElementById('roi-fee-input').value) || 0;
+
+      const invUsd = invLocal * fiatAsset.usdValue;
+      document.getElementById('roi-invest-usd-label').textContent = `≈ $${maskIfPrivate(formatVal(invUsd, 2))} USD`;
+
+      if (buyUsd <= 0 || invUsd <= 0) {
+        document.getElementById('roi-total-return').textContent = `0.00 ${fiatCode}`;
+        document.getElementById('roi-net-profit').textContent = `+0.00 ${fiatCode}`;
+        document.getElementById('roi-percent-badge').textContent = `+0.00%`;
+        return;
+      }
+
+      const feeFactor = 1 - (feePct / 100);
+      const coinsQty = (invUsd * feeFactor) / buyUsd;
+      const netRetUsd = (coinsQty * sellUsd) * feeFactor;
+      const totalRetLocal = netRetUsd / fiatAsset.usdValue;
+      const netProfitLocal = totalRetLocal - invLocal;
+      const roiPercent = (netProfitLocal / invLocal) * 100;
+      const isWin = netProfitLocal >= 0;
+
+      document.getElementById('roi-coins-qty').textContent = `${formatVal(coinsQty, 4)} ${coinCode}`;
+      document.getElementById('roi-total-return').textContent = `${maskIfPrivate(formatVal(totalRetLocal, 2))} ${fiatCode}`;
+
+      const netEl = document.getElementById('roi-net-profit');
+      const badgeEl = document.getElementById('roi-percent-badge');
+      const boxEl = document.getElementById('roi-result-box');
+
+      netEl.textContent = `${isWin ? '+' : ''}${maskIfPrivate(formatVal(netProfitLocal, 2))} ${fiatCode}`;
+      badgeEl.textContent = `${isWin ? '+' : ''}${roiPercent.toFixed(2)}%`;
+
+      if (isWin) {
+        boxEl.className = 'rounded-2xl bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/40 p-4 shadow-xl space-y-2.5';
+        netEl.className = 'font-extrabold text-emerald-400 text-base';
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full font-mono font-bold bg-emerald-500/20 text-emerald-300';
+      } else {
+        boxEl.className = 'rounded-2xl bg-gradient-to-br from-rose-950/75 via-slate-900 to-slate-900 border border-rose-500/40 p-4 shadow-xl space-y-2.5';
+        netEl.className = 'font-extrabold text-rose-400 text-base';
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full font-mono font-bold bg-rose-500/20 text-rose-300';
+      }
+    }
+
+    function saveRoiResultToHistory() {
+      const coinCode = document.getElementById('roi-coin-select').value;
+      const fiatCode = document.getElementById('roi-fiat-select').value;
+      const netTxt = document.getElementById('roi-net-profit').textContent.trim();
+      const roiTxt = document.getElementById('roi-percent-badge').textContent.trim();
+      addHistoryEntry('roi', `ROI ${coinCode} (${fiatCode}): ${netTxt} (${roiTxt})`, {
+        coinCode,
+        fiatCode,
+        investment: document.getElementById('roi-investment-input').value,
+        buy: document.getElementById('roi-buy-input').value,
+        sell: document.getElementById('roi-sell-input').value,
+        fee: document.getElementById('roi-fee-input').value
+      });
+      showToast('✔ Saved ROI to History');
+    }
+
+    function onDcaCoinChanged() {
+      fillDcaLivePrice();
+    }
+
+    function fillDcaLivePrice() {
+      const code = document.getElementById('dca-coin-select').value;
+      document.getElementById('dca-target-price-input').value = getAsset(code).usdValue;
+      calculateDcaView();
+    }
+
+    function renderDcaRows() {
+      const container = document.getElementById('dca-rows-container');
+      const fiatCode = document.getElementById('dca-fiat-select').value || state.defaultCurrency;
+      container.innerHTML = state.dcaEntries.map((row, idx) => `
+        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2">
+          <span class="text-[10px] font-mono text-slate-500 w-5">#${idx + 1}</span>
+          <div class="flex-1 min-w-0">
+            <label class="block text-[9px] text-slate-400">Amount (${fiatCode})</label>
+            <input type="number" inputmode="decimal" step="any" value="${row.amountLocal}" oninput="editDcaRow(${row.id}, 'amountLocal', this.value)" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1 text-xs font-bold text-white" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <label class="block text-[9px] text-slate-400">Buy Price (USD)</label>
+            <input type="number" inputmode="decimal" step="any" value="${row.buyPriceUsd}" oninput="editDcaRow(${row.id}, 'buyPriceUsd', this.value)" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1 text-xs font-bold text-amber-300" />
+          </div>
+          ${state.dcaEntries.length > 1 ? `<button onclick="removeDcaRow(${row.id})" class="mt-3 px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold">✕</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function addDcaEntry() {
+      const code = document.getElementById('dca-coin-select').value;
+      const liveUsd = getAsset(code).usdValue;
+      state.dcaEntries.push({
+        id: Date.now(),
+        amountLocal: 500000,
+        buyPriceUsd: +(liveUsd * 0.95).toFixed(4)
+      });
+      persistState();
+      renderDcaRows();
+      calculateDcaView();
+    }
+
+    function editDcaRow(id, field, val) {
+      const item = state.dcaEntries.find(r => r.id === id);
+      if (!item) return;
+      const num = parseFloat(val);
+      item[field] = isNaN(num) ? 0 : num;
+      persistState();
+      calculateDcaView();
+    }
+
+    function removeDcaRow(id) {
+      if (state.dcaEntries.length <= 1) return;
+      state.dcaEntries = state.dcaEntries.filter(r => r.id !== id);
+      persistState();
+      renderDcaRows();
+      calculateDcaView();
+    }
+
+    function calculateDcaView() {
+      const coinCode = document.getElementById('dca-coin-select').value || 'SOL';
+      const fiatCode = document.getElementById('dca-fiat-select').value || state.defaultCurrency;
+      const fiatAsset = getAsset(fiatCode);
+      const targetPriceUsd = parseFloat(document.getElementById('dca-target-price-input').value) || 0;
+
+      let totalInvLocal = 0;
+      let totalInvUsd = 0;
+      let totalCoins = 0;
+
+      state.dcaEntries.forEach(r => {
+        const amtL = Math.max(0, parseFloat(r.amountLocal) || 0);
+        const buyU = Math.max(0, parseFloat(r.buyPriceUsd) || 0);
+        const amtU = amtL * fiatAsset.usdValue;
+        totalInvLocal += amtL;
+        totalInvUsd += amtU;
+        if (buyU > 0) totalCoins += amtU / buyU;
+      });
+
+      const avgBuyUsd = totalCoins > 0 ? totalInvUsd / totalCoins : 0;
+      const curValLocal = (totalCoins * targetPriceUsd) / fiatAsset.usdValue;
+      const pnlLocal = curValLocal - totalInvLocal;
+      const roiPct = totalInvLocal > 0 ? (pnlLocal / totalInvLocal) * 100 : 0;
+      const isWin = pnlLocal >= 0;
+
+      document.getElementById('dca-total-coins').textContent = `${formatVal(totalCoins, 4)} ${coinCode}`;
+      document.getElementById('dca-total-invested').textContent = `${maskIfPrivate(formatVal(totalInvLocal, 2))} ${fiatCode}`;
+      document.getElementById('dca-avg-buy-usd').textContent = `$${formatVal(avgBuyUsd, 4)} USD`;
+      document.getElementById('dca-current-value').textContent = `${maskIfPrivate(formatVal(curValLocal, 2))} ${fiatCode}`;
+
+      const pnlEl = document.getElementById('dca-net-pnl');
+      pnlEl.textContent = `${isWin ? '+' : ''}${maskIfPrivate(formatVal(pnlLocal, 2))} ${fiatCode} (${isWin ? '+' : ''}${roiPct.toFixed(2)}%)`;
+      pnlEl.className = isWin ? 'font-extrabold text-emerald-400 text-sm' : 'font-extrabold text-rose-400 text-sm';
+    }
+
+    function saveDcaResultToHistory() {
+      const coinCode = document.getElementById('dca-coin-select').value;
+      const fiatCode = document.getElementById('dca-fiat-select').value;
+      const avgTxt = document.getElementById('dca-avg-buy-usd').textContent.trim();
+      const pnlTxt = document.getElementById('dca-net-pnl').textContent.trim();
+      addHistoryEntry('dca', `DCA ${coinCode} Avg ${avgTxt} → ${pnlTxt}`, {
+        coinCode,
+        fiatCode,
+        targetPrice: document.getElementById('dca-target-price-input').value,
+        entries: JSON.parse(JSON.stringify(state.dcaEntries))
+      });
+      showToast('✔ Saved DCA to History');
+    }
+
+    function calculateCompoundView() {
+      const initial = Math.max(0, parseFloat(document.getElementById('comp-initial-input').value) || 0);
+      const fiatCode = document.getElementById('comp-fiat-select').value || state.defaultCurrency;
+      const ratePct = parseFloat(document.getElementById('comp-rate-input').value) || 0;
+      const periods = Math.max(0, Math.min(240, parseInt(document.getElementById('comp-periods-input').value, 10) || 0));
+      const reinvestPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('comp-reinvest-input').value) || 0)) / 100;
+
+      let balance = initial;
+      let totalGain = 0;
+      let withdrawn = 0;
+
+      for (let i = 0; i < periods; i++) {
+        const gain = balance * (ratePct / 100);
+        const kept = gain * reinvestPct;
+        const out = gain - kept;
+        balance += kept;
+        totalGain += gain;
+        withdrawn += out;
+      }
+
+      const finalTotal = balance + withdrawn;
+      document.getElementById('comp-final-value').textContent = `${maskIfPrivate(formatVal(finalTotal, 2))} ${fiatCode}`;
+      document.getElementById('comp-total-gain').textContent = `+${maskIfPrivate(formatVal(totalGain, 2))} ${fiatCode}`;
+      document.getElementById('comp-withdrawn-gain').textContent = `${maskIfPrivate(formatVal(withdrawn, 2))} ${fiatCode}`;
+    }
+
+    /* =======================================================================
+       8. MARKET WATCHLIST, PINNED PAIRS & PRICE ALERTS
+       ======================================================================= */
+    function renderMarketView() {
+      const fiatCode = document.getElementById('market-currency-select').value || state.defaultCurrency;
+      const fiatAsset = getAsset(fiatCode);
+      const query = document.getElementById('market-search-input').value.trim().toLowerCase();
+
+      renderPinnedWatchlist(fiatCode, fiatAsset);
+      renderPriceAlertsList();
+
+      const filtered = state.cryptoList.filter(c =>
+        c.code.toLowerCase().includes(query) || c.name.toLowerCase().includes(query)
+      );
+
+      document.getElementById('market-items-container').innerHTML = filtered.map((c, idx) => {
+        const localPrice = c.priceUsd / fiatAsset.usdValue;
+        const isUp = c.change24h >= 0;
+        const pairKey = `${c.code}/${fiatCode}`;
+        const isPinned = state.pinnedWatchlist.includes(pairKey);
+        const sparkPath = isUp
+          ? 'M2 18 L12 14 L22 16 L32 9 L42 11 L54 3'
+          : 'M2 4 L12 9 L22 7 L32 14 L42 12 L54 19';
+
+        return `
+          <div onclick="loadMarketCoinIntoConverter('${c.code}', '${fiatCode}')" class="cursor-pointer rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 p-3 flex items-center justify-between gap-2 transition active:scale-98">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button onclick="togglePinPair(event, '${pairKey}')" class="text-sm shrink-0 ${isPinned ? 'text-amber-400' : 'text-slate-600'}" title="Pin Pair">📌</button>
+              <div class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-extrabold text-sm shrink-0" style="color:${c.color}">${c.icon}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1">
+                  <span class="text-xs font-extrabold text-white">${c.code}</span>
+                  <span class="text-[10px] font-mono text-slate-500">#${idx + 1}</span>
+                </div>
+                <p class="text-[10px] text-slate-400 truncate">${c.name}</p>
+              </div>
+            </div>
+
+            <svg class="w-12 h-5 shrink-0" viewBox="0 0 56 22" fill="none">
+              <path d="${sparkPath}" stroke="${isUp ? '#10b981' : '#f43f5e'}" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-white">${formatVal(localPrice, 2)} <span class="text-[10px] font-mono text-slate-400">${fiatCode}</span></div>
+              <span class="inline-block px-1.5 py-0.2 rounded text-[10px] font-mono font-bold ${isUp ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${isUp ? '+' : ''}${c.change24h.toFixed(2)}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePinPair(ev, pairKey) {
+      ev.stopPropagation();
+      const idx = state.pinnedWatchlist.indexOf(pairKey);
+      if (idx >= 0) state.pinnedWatchlist.splice(idx, 1);
+      else state.pinnedWatchlist.unshift(pairKey);
+      persistState();
+      renderMarketView();
+    }
+
+    function renderPinnedWatchlist(fiatCode, fiatAsset) {
+      const container = document.getElementById('pinned-watchlist-container');
+      document.getElementById('pinned-count-label').textContent = `${state.pinnedWatchlist.length} pinned`;
+
+      if (!state.pinnedWatchlist.length) {
+        container.innerHTML = `<span class="text-[11px] text-slate-500 py-1">Tap 📌 on any pair to pin here</span>`;
+        return;
+      }
+
+      container.innerHTML = state.pinnedWatchlist.map(pairKey => {
+        const parts = pairKey.split('/');
+        const baseA = getAsset(parts[0]);
+        const quoteA = getAsset(parts[1] || fiatCode);
+        const rate = baseA.usdValue / quoteA.usdValue;
+        return `
+          <div onclick="loadMarketCoinIntoConverter('${baseA.code}', '${quoteA.code}')" class="cursor-pointer px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/40 shrink-0 min-w-[125px]">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-white">
+              <span>${baseA.icon} ${pairKey}</span>
+              <button onclick="togglePinPair(event, '${pairKey}')" class="text-[10px] text-slate-500 hover:text-rose-400">✕</button>
+            </div>
+            <div class="text-xs font-extrabold text-emerald-300 mt-1 truncate">${formatVal(rate, 2)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadMarketCoinIntoConverter(coinCode, fiatCode) {
+      state.fromCode = coinCode;
+      state.toCode = fiatCode;
+      persistState();
+      updateConverterView();
+      switchTab('calc');
+      showToast(`${coinCode} → ${fiatCode}`);
+    }
+
+    function addPriceAlert() {
+      const code = document.getElementById('alert-coin-select').value;
+      const dir = document.getElementById('alert-dir-select').value;
+      const targetUsd = parseFloat(document.getElementById('alert-target-usd-input').value);
+      if (!targetUsd || targetUsd <= 0) {
+        showToast('⚠️ Enter a valid USD target price');
+        return;
+      }
+      state.priceAlerts.push({
+        id: Date.now(),
+        code,
+        dir,
+        targetUsd,
+        triggered: false
+      });
+      document.getElementById('alert-target-usd-input').value = '';
+      persistState();
+      evaluatePriceAlerts();
+      renderPriceAlertsList();
+      showToast(`🔔 Alert added for ${code}`);
+    }
+
+    function removePriceAlert(id) {
+      state.priceAlerts = state.priceAlerts.filter(a => a.id !== id);
+      state.triggeredAlerts = state.triggeredAlerts.filter(a => a.id !== id);
+      persistState();
+      renderPriceAlertsList();
+      renderTriggeredAlertsBanner();
+    }
+
+    function evaluatePriceAlerts() {
+      let newlyHit = false;
+      state.priceAlerts.forEach(al => {
+        const asset = getAsset(al.code);
+        const curUsd = asset.usdValue;
+        const hit = al.dir === 'above' ? curUsd >= al.targetUsd : curUsd <= al.targetUsd;
+        if (hit && !al.triggered) {
+          al.triggered = true;
+          newlyHit = true;
+          if (!state.triggeredAlerts.some(t => t.id === al.id)) {
+            state.triggeredAlerts.push({ ...al, curUsd });
+          }
+        }
+      });
+      if (newlyHit) persistState();
+      renderTriggeredAlertsBanner();
+    }
+
+    function renderTriggeredAlertsBanner() {
+      const banner = document.getElementById('triggered-alerts-banner');
+      const list = document.getElementById('triggered-alerts-list');
+      if (!state.triggeredAlerts.length) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      list.innerHTML = state.triggeredAlerts.map(t =>
+        `<div>• <strong>${t.code}</strong> reached <strong>$${formatVal(t.curUsd, 4)}</strong> (Target ${t.dir === 'above' ? '≥' : '≤'} $${formatVal(t.targetUsd, 4)})</div>`
+      ).join('');
+    }
+
+    function dismissTriggeredAlerts() {
+      state.triggeredAlerts = [];
+      document.getElementById('triggered-alerts-banner').classList.add('hidden');
+    }
+
+    function renderPriceAlertsList() {
+      const container = document.getElementById('active-alerts-container');
+      if (!state.priceAlerts.length) {
+        container.innerHTML = `<div class="text-[11px] text-slate-500">No active alerts</div>`;
+        return;
+      }
+      container.innerHTML = state.priceAlerts.map(al => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-950 border ${al.triggered ? 'border-amber-400/60' : 'border-slate-800'} text-xs">
+          <span class="font-mono text-slate-200">
+            <strong class="text-emerald-300">${al.code}</strong> ${al.dir === 'above' ? '≥' : '≤'} $${formatVal(al.targetUsd, 4)}
+            ${al.triggered ? '<span class="ml-1 text-[10px] text-amber-300 font-bold">[HIT]</span>' : ''}
+          </span>
+          <button onclick="removePriceAlert(${al.id})" class="text-rose-400 text-xs font-bold px-1.5">✕</button>
+        </div>
+      `).join('');
+    }
+
+    /* =======================================================================
+       9. TRADER & DEFI TOOLS (8 CALCULATORS)
+       ======================================================================= */
+    function selectTraderTool(toolKey) {
+      state.activeTool = toolKey;
+      const keys = ['pos', 'lev', 'tpsl', 'scale', 'fund', 'dd', 'spread', 'il'];
+      keys.forEach(k => {
+        const btn = document.getElementById(`tool-btn-${k}`);
+        const panel = document.getElementById(`tool-panel-${k}`);
+        if (k === toolKey) {
+          btn.className = 'trader-tool-btn py-2 px-1.5 rounded-xl bg-emerald-500 text-slate-950 text-[10px] font-extrabold transition';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'trader-tool-btn py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-bold transition';
+          panel.classList.add('hidden');
+        }
+      });
+      recalculateAllTraderTools();
+    }
+
+    function recalculateAllTraderTools() {
+      calcPositionSize();
+      calcLeverageLiq();
+      calcTpSlBreakeven();
+      calcScaleOut();
+      calcFundingCost();
+      calcDailyDrawdown();
+      calcP2pSpread();
+      calcImpermanentLoss();
+    }
+
+    function calcPositionSize() {
+      const bal = Math.max(0, parseFloat(document.getElementById('pos-balance').value) || 0);
+      const riskPct = Math.max(0, parseFloat(document.getElementById('pos-risk-pct').value) || 0);
+      const entry = parseFloat(document.getElementById('pos-entry').value) || 0;
+      const sl = parseFloat(document.getElementById('pos-sl').value) || 0;
+
+      const maxLossUsd = bal * (riskPct / 100);
+      const stopDist = Math.abs(entry - sl);
+      const posSizeUsd = (stopDist > 0 && entry > 0) ? (maxLossUsd / (stopDist / entry)) : 0;
+      const posUnits = entry > 0 ? (posSizeUsd / entry) : 0;
+      const localFiat = getAsset(state.defaultCurrency);
+      const riskLocal = maxLossUsd / localFiat.usdValue;
+
+      document.getElementById('pos-out-maxloss').textContent = `-$${maskIfPrivate(formatVal(maxLossUsd, 2))} USD`;
+      document.getElementById('pos-out-size-usd').textContent = `$${maskIfPrivate(formatVal(posSizeUsd, 2))} USD`;
+      document.getElementById('pos-out-size-units').textContent = `${formatVal(posUnits, 4)}`;
+      document.getElementById('pos-out-local-risk').textContent = `${maskIfPrivate(formatVal(riskLocal, 2))} ${localFiat.code}`;
+    }
+
+    function calcLeverageLiq() {
+      const side = document.getElementById('lev-side').value;
+      const lev = Math.max(1, parseFloat(document.getElementById('lev-mult').value) || 1);
+      const margin = Math.max(0, parseFloat(document.getElementById('lev-margin').value) || 0);
+      const entry = Math.max(0, parseFloat(document.getElementById('lev-entry').value) || 0);
+
+      const exposure = margin * lev;
+      const maintFactor = 0.005;
+      const movePct = Math.max(0, (1 / lev) - maintFactor) * 100;
+      const liqPrice = side === 'long'
+        ? entry * (1 - (movePct / 100))
+        : entry * (1 + (movePct / 100));
+
+      document.getElementById('lev-out-exposure').textContent = `$${maskIfPrivate(formatVal(exposure, 2))} USD`;
+      document.getElementById('lev-out-liq').textContent = `$${formatVal(Math.max(0, liqPrice), 4)} USD`;
+      document.getElementById('lev-out-move-pct').textContent = `${movePct.toFixed(2)}%`;
+    }
+
+    function calcTpSlBreakeven() {
+      const side = document.getElementById('tpsl-side').value;
+      const feePct = Math.max(0, parseFloat(document.getElementById('tpsl-fee').value) || 0);
+      const entry = Math.max(0, parseFloat(document.getElementById('tpsl-entry').value) || 0);
+      const sizeUsd = Math.max(0, parseFloat(document.getElementById('tpsl-size').value) || 0);
+      const tp = Math.max(0, parseFloat(document.getElementById('tpsl-tp').value) || 0);
+      const sl = Math.max(0, parseFloat(document.getElementById('tpsl-sl').value) || 0);
+
+      const totalFeeRate = (feePct * 2) / 100;
+      const bePrice = side === 'long' ? entry * (1 + totalFeeRate) : entry * (1 - totalFeeRate);
+      const feeCostUsd = sizeUsd * totalFeeRate;
+
+      const tpDiffRate = side === 'long' ? ((tp - entry) / entry) : ((entry - tp) / entry);
+      const slDiffRate = side === 'long' ? ((entry - sl) / entry) : ((sl - entry) / entry);
+
+      const estProfit = (sizeUsd * tpDiffRate) - feeCostUsd;
+      const estLoss = (sizeUsd * slDiffRate) + feeCostUsd;
+      const rrRatio = estLoss > 0 ? (estProfit / estLoss) : 0;
+
+      document.getElementById('tpsl-out-be').textContent = `$${formatVal(bePrice, 4)} USD`;
+      document.getElementById('tpsl-out-profit').textContent = `${estProfit >= 0 ? '+' : ''}$${maskIfPrivate(formatVal(estProfit, 2))} USD`;
+      document.getElementById('tpsl-out-loss').textContent = `-$${maskIfPrivate(formatVal(Math.max(0, estLoss), 2))} USD`;
+      document.getElementById('tpsl-out-rr').textContent = `1 : ${rrRatio.toFixed(2)}`;
+    }
+
+    function calcScaleOut() {
+      const entry = Math.max(0, parseFloat(document.getElementById('scale-entry').value) || 0);
+      const sizeUsd = Math.max(0, parseFloat(document.getElementById('scale-size').value) || 0);
+      const tps = [
+        { label: 'TP1', p: parseFloat(document.getElementById('scale-tp1-price').value) || 0, pct: parseFloat(document.getElementById('scale-tp1-pct').value) || 0 },
+        { label: 'TP2', p: parseFloat(document.getElementById('scale-tp2-price').value) || 0, pct: parseFloat(document.getElementById('scale-tp2-pct').value) || 0 },
+        { label: 'TP3', p: parseFloat(document.getElementById('scale-tp3-price').value) || 0, pct: parseFloat(document.getElementById('scale-tp3-pct').value) || 0 }
+      ];
+
+      let totalProfitUsd = 0;
+      let weightedExitSum = 0;
+      let totalPct = 0;
+      const lines = [];
+
+      tps.forEach(t => {
+        const weight = t.pct / 100;
+        const partUsd = sizeUsd * weight;
+        const gainUsd = entry > 0 ? partUsd * ((t.p - entry) / entry) : 0;
+        totalProfitUsd += gainUsd;
+        weightedExitSum += t.p * weight;
+        totalPct += t.pct;
+        lines.push(`<div class="flex justify-between"><span class="text-slate-400">${t.label} (${t.pct}% @ $${t.p}):</span><span class="font-bold text-emerald-300">+$${maskIfPrivate(formatVal(gainUsd, 2))}</span></div>`);
+      });
+
+      const avgExit = totalPct > 0 ? (weightedExitSum / (totalPct / 100)) : 0;
+      document.getElementById('scale-out-summary').innerHTML = `
+        ${lines.join('')}
+        <div class="pt-1.5 mt-1 border-t border-slate-800 flex justify-between font-bold">
+          <span class="text-amber-300">Avg Exit: $${formatVal(avgExit, 4)}</span>
+          <span class="text-emerald-400">Total: +$${maskIfPrivate(formatVal(totalProfitUsd, 2))}</span>
+        </div>
+      `;
+    }
+
+    function calcFundingCost() {
+      const size = Math.max(0, parseFloat(document.getElementById('fund-size').value) || 0);
+      const ratePct = parseFloat(document.getElementById('fund-rate').value) || 0;
+      const hours = Math.max(0, parseFloat(document.getElementById('fund-hours').value) || 0);
+
+      const intervals = hours / 8;
+      const costUsd = size * (ratePct / 100) * intervals;
+      const localFiat = getAsset(state.defaultCurrency);
+      const costLocal = costUsd / localFiat.usdValue;
+
+      document.getElementById('fund-out-intervals').textContent = intervals.toFixed(2);
+      document.getElementById('fund-out-usd').textContent = `$${maskIfPrivate(formatVal(costUsd, 2))} USD`;
+      document.getElementById('fund-out-local').textContent = `${maskIfPrivate(formatVal(costLocal, 2))} ${localFiat.code}`;
+    }
+
+    function calcDailyDrawdown() {
+      const bal = Math.max(0, parseFloat(document.getElementById('dd-balance').value) || 0);
+      const maxPct = Math.max(0, parseFloat(document.getElementById('dd-max-pct').value) || 0);
+      const todayLoss = Math.max(0, parseFloat(document.getElementById('dd-today-loss').value) || 0);
+
+      const limitUsd = bal * (maxPct / 100);
+      const remainingUsd = limitUsd - todayLoss;
+      const breached = remainingUsd <= 0;
+
+      document.getElementById('dd-out-limit').textContent = `$${maskIfPrivate(formatVal(limitUsd, 2))} USD`;
+      const remEl = document.getElementById('dd-out-remaining');
+      remEl.textContent = `$${maskIfPrivate(formatVal(Math.max(0, remainingUsd), 2))} USD`;
+      remEl.className = breached ? 'font-bold text-rose-400' : 'font-bold text-emerald-400';
+
+      const statusEl = document.getElementById('dd-out-status');
+      statusEl.textContent = breached
+        ? '🛑 Daily Max Loss Limit reached — stop trading for today'
+        : '✅ Within daily drawdown limit';
+      statusEl.className = breached ? 'pt-1 text-[11px] font-bold text-rose-400' : 'pt-1 text-[11px] font-bold text-emerald-300';
+    }
+
+    function calcP2pSpread() {
+      const buyR = parseFloat(document.getElementById('spread-buy-rate').value) || 0;
+      const sellR = parseFloat(document.getElementById('spread-sell-rate').value) || 0;
+      const qty = Math.max(0, parseFloat(document.getElementById('spread-qty').value) || 0);
+
+      const diff = sellR - buyR;
+      const pct = buyR > 0 ? (diff / buyR) * 100 : 0;
+      const totalSpread = diff * qty;
+
+      document.getElementById('spread-out-diff').textContent = `${formatVal(diff, 2)} (${pct.toFixed(2)}%)`;
+      document.getElementById('spread-out-total').textContent = `${maskIfPrivate(formatVal(totalSpread, 2))} ${state.defaultCurrency}`;
+    }
+
+    function calcImpermanentLoss() {
+      const lpVal = Math.max(0, parseFloat(document.getElementById('il-lp-value').value) || 0);
+      const chgPct = parseFloat(document.getElementById('il-price-change-pct').value) || 0;
+      const k = Math.max(0.0001, 1 + (chgPct / 100));
+
+      const ilFactor = ((2 * Math.sqrt(k)) / (1 + k)) - 1;
+      const ilPct = ilFactor * 100;
+      const ilUsd = lpVal * ilFactor;
+      const localFiat = getAsset(state.defaultCurrency);
+      const ilLocal = ilUsd / localFiat.usdValue;
+
+      document.getElementById('il-out-pct').textContent = `${ilPct.toFixed(2)}%`;
+      document.getElementById('il-out-usd').textContent = `${ilUsd >= 0 ? '+' : ''}$${maskIfPrivate(formatVal(ilUsd, 2))} USD`;
+      document.getElementById('il-out-local').textContent = `${ilLocal >= 0 ? '+' : ''}${maskIfPrivate(formatVal(ilLocal, 2))} ${localFiat.code}`;
+    }
+
+    /* =======================================================================
+       10. SETTINGS: P2P RATE, PORTFOLIO, JOURNAL, HISTORY, BACKUP & ADS
+       ======================================================================= */
+    function populateAllSelects() {
+      const allAssets = getUnifiedAssets();
+      const assetOpts = allAssets.map(a => `<option value="${a.code}">${a.icon} ${a.code} - ${a.name}</option>`).join('');
+      const cryptoOpts = state.cryptoList.map(c => `<option value="${c.code}">${c.icon} ${c.code} - ${c.name}</option>`).join('');
+      const fiatShortOpts = FIAT_CATALOG.map(f => `<option value="${f.code}">${f.flag} ${f.code}</option>`).join('');
+      const fiatFullOpts = FIAT_CATALOG.map(f => `<option value="${f.code}">${f.flag} ${f.code} - ${f.name}</option>`).join('');
+
+      document.getElementById('roi-coin-select').innerHTML = cryptoOpts;
+      document.getElementById('roi-coin-select').value = 'SOL';
+      document.getElementById('dca-coin-select').innerHTML = cryptoOpts;
+      document.getElementById('dca-coin-select').value = 'SOL';
+      document.getElementById('alert-coin-select').innerHTML = cryptoOpts;
+      document.getElementById('alert-coin-select').value = 'BTC';
+
+      document.getElementById('roi-fiat-select').innerHTML = fiatShortOpts;
+      document.getElementById('roi-fiat-select').value = state.defaultCurrency;
+      document.getElementById('dca-fiat-select').innerHTML = fiatShortOpts;
+      document.getElementById('dca-fiat-select').value = state.defaultCurrency;
+      document.getElementById('comp-fiat-select').innerHTML = fiatShortOpts;
+      document.getElementById('comp-fiat-select').value = state.defaultCurrency;
+      document.getElementById('market-currency-select').innerHTML = fiatShortOpts;
+      document.getElementById('market-currency-select').value = state.defaultCurrency;
+
+      document.getElementById('set-default-currency').innerHTML = fiatFullOpts;
+      document.getElementById('set-default-currency').value = state.defaultCurrency;
+      document.getElementById('set-p2p-currency-select').innerHTML = fiatShortOpts;
+      document.getElementById('set-p2p-currency-select').value = 'MMK';
+      document.getElementById('portfolio-asset-select').innerHTML = assetOpts;
+      document.getElementById('portfolio-asset-select').value = 'USDT';
+    }
+
+    function onDefaultCurrencyChanged() {
+      const code = document.getElementById('set-default-currency').value;
+      state.defaultCurrency = code;
+      state.toCode = code;
+      document.getElementById('roi-fiat-select').value = code;
+      document.getElementById('dca-fiat-select').value = code;
+      document.getElementById('comp-fiat-select').value = code;
+      document.getElementById('market-currency-select').value = code;
+      persistState();
+      refreshAllViews();
+      showToast(`Default currency set to ${code}`);
+    }
+
+    function setPrecision(dec) {
+      state.decimals = dec;
+      [2, 4, 8].forEach(d => {
+        const btn = document.getElementById(`prec-btn-${d}`);
+        if (d === dec) {
+          btn.className = 'py-2 rounded-xl bg-emerald-500/20 border border-emerald-500 text-xs font-bold text-emerald-300';
+        } else {
+          btn.className = 'py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-slate-300';
+        }
+      });
+      persistState();
+      updateConverterView();
+    }
+
+    function syncP2pToggleVisual() {
+      const btn = document.getElementById('btn-p2p-toggle');
+      const knob = document.getElementById('knob-p2p-toggle');
+      if (state.customP2pEnabled) {
+        btn.className = 'w-12 h-6 rounded-full bg-amber-500 p-1 transition-colors flex items-center shrink-0';
+        knob.className = 'w-4 h-4 rounded-full bg-white transition-transform translate-x-6';
+      } else {
+        btn.className = 'w-12 h-6 rounded-full bg-slate-700 p-1 transition-colors flex items-center shrink-0';
+        knob.className = 'w-4 h-4 rounded-full bg-white transition-transform translate-x-0';
+      }
+    }
+
+    function toggleCustomP2pEnabled() {
+      state.customP2pEnabled = !state.customP2pEnabled;
+      syncP2pToggleVisual();
+      persistState();
+      refreshAllViews();
+      showToast(state.customP2pEnabled ? 'Custom P2P Rate ON' : 'Custom P2P Rate OFF');
+    }
+
+    function loadP2pRateForSelectedCurrency() {
+      const code = document.getElementById('set-p2p-currency-select').value;
+      const val = state.customP2pRates[code] || state.fiatRatesPerUsd[code] || 1;
+      document.getElementById('set-p2p-rate-input').value = val;
+    }
+
+    function saveP2pRateSetting() {
+      const code = document.getElementById('set-p2p-currency-select').value;
+      const val = parseFloat(document.getElementById('set-p2p-rate-input').value);
+      if (!val || val <= 0) {
+        showToast('⚠️ Enter a valid positive rate');
+        return;
+      }
+      state.customP2pRates[code] = val;
+      state.customP2pEnabled = true;
+      syncP2pToggleVisual();
+      persistState();
+      refreshAllViews();
+      showToast(`✔ Saved 1 USD = ${val.toLocaleString()} ${code}`);
+    }
+
+    function addOrUpdatePortfolioHolding() {
+      const code = document.getElementById('portfolio-asset-select').value;
+      const qty = parseFloat(document.getElementById('portfolio-qty-input').value);
+      if (isNaN(qty) || qty <= 0) {
+        showToast('⚠️ Enter holding quantity');
+        return;
+      }
+      const existing = state.portfolioHoldings.find(h => h.code === code);
+      if (existing) existing.qty = qty;
+      else state.portfolioHoldings.push({ code, qty });
+
+      document.getElementById('portfolio-qty-input').value = '';
+      persistState();
+      renderPortfolioView();
+      showToast(`✔ Updated ${code} holding`);
+    }
+
+    function removePortfolioHolding(code) {
+      state.portfolioHoldings = state.portfolioHoldings.filter(h => h.code !== code);
+      persistState();
+      renderPortfolioView();
+    }
+
+    function renderPortfolioView() {
+      const barEl = document.getElementById('portfolio-allocation-bar');
+      const listEl = document.getElementById('portfolio-holdings-list');
+      const totalEl = document.getElementById('portfolio-total-label');
+
+      const enriched = state.portfolioHoldings.map(h => {
+        const asset = getAsset(h.code);
+        const usdVal = h.qty * asset.usdValue;
+        return { ...h, asset, usdVal };
+      }).filter(x => x.usdVal > 0);
+
+      const grandUsd = enriched.reduce((acc, x) => acc + x.usdVal, 0);
+      totalEl.textContent = `${maskIfPrivate(formatVal(grandUsd, 2))} USD`;
+
+      if (!enriched.length || grandUsd <= 0) {
+        barEl.innerHTML = '';
+        listEl.innerHTML = `<div class="text-[11px] text-slate-500">No holdings added yet</div>`;
+        return;
+      }
+
+      const palette = ['#10b981', '#f59e0b', '#38bdf8', '#a855f7', '#f43f5e', '#14b8a6'];
+      barEl.innerHTML = enriched.map((item, i) => {
+        const pct = (item.usdVal / grandUsd) * 100;
+        return `<div style="width:${pct.toFixed(2)}%; background:${palette[i % palette.length]}" title="${item.code} ${pct.toFixed(1)}%"></div>`;
+      }).join('');
+
+      listEl.innerHTML = enriched.map((item, i) => {
+        const pct = (item.usdVal / grandUsd) * 100;
+        return `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[i % palette.length]}"></span>
+              <span class="font-bold text-white">${item.code}</span>
+              <span class="text-[11px] font-mono text-slate-400 truncate">${maskIfPrivate(formatVal(item.qty, 4))}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-mono font-bold text-emerald-300">${pct.toFixed(1)}%</span>
+              <span class="text-[11px] font-mono text-slate-300">$${maskIfPrivate(formatVal(item.usdVal, 2))}</span>
+              <button onclick="removePortfolioHolding('${item.code}')" class="text-rose-400 text-xs">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addTradeJournalEntry() {
+      const pair = document.getElementById('journal-pair-input').value.trim().toUpperCase() || 'BTC/USDT';
+      const side = document.getElementById('journal-side-select').value;
+      const pnl = parseFloat(document.getElementById('journal-pnl-input').value);
+      if (isNaN(pnl)) {
+        showToast('⚠️ Enter trade PnL in USD');
+        return;
+      }
+      state.tradeJournal.unshift({
+        id: Date.now(),
+        pair,
+        side,
+        pnl,
+        date: new Date().toLocaleDateString()
+      });
+      document.getElementById('journal-pnl-input').value = '';
+      persistState();
+      renderTradeJournal();
+      showToast('✔ Trade entry saved');
+    }
+
+    function deleteJournalEntry(id) {
+      state.tradeJournal = state.tradeJournal.filter(t => t.id !== id);
+      persistState();
+      renderTradeJournal();
+    }
+
+    function renderTradeJournal() {
+      const listEl = document.getElementById('trade-journal-list');
+      const statsEl = document.getElementById('journal-stats-badge');
+
+      const total = state.tradeJournal.length;
+      const wins = state.tradeJournal.filter(t => t.pnl > 0).length;
+      const netPnl = state.tradeJournal.reduce((sum, t) => sum + t.pnl, 0);
+      const winRate = total > 0 ? ((wins / total) * 100).toFixed(1) : '0.0';
+
+      statsEl.textContent = `${total} Trades • ${winRate}% WR • ${netPnl >= 0 ? '+' : ''}$${maskIfPrivate(formatVal(netPnl, 2))}`;
+
+      if (!total) {
+        listEl.innerHTML = `<div class="text-[11px] text-slate-500">No trade journal entries yet</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.tradeJournal.map(t => {
+        const isWin = t.pnl >= 0;
+        return `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${t.side === 'LONG' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">${t.side}</span>
+              <span class="font-bold text-white">${t.pair}</span>
+              <span class="text-[10px] text-slate-500">${t.date}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-extrabold ${isWin ? 'text-emerald-400' : 'text-rose-400'}">${isWin ? '+' : ''}$${maskIfPrivate(formatVal(t.pnl, 2))}</span>
+              <button onclick="deleteJournalEntry(${t.id})" class="text-slate-500 hover:text-rose-400 text-xs">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addHistoryEntry(kind, summary, meta) {
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.historyItems.unshift({
+        id: Date.now() + Math.random(),
+        kind,
+        summary,
+        meta,
+        timeStr
+      });
+      if (state.historyItems.length > 25) state.historyItems = state.historyItems.slice(0, 25);
+      persistState();
+      renderHistoryLedger();
+    }
+
+    function loadHistoryEntry(id) {
+      const item = state.historyItems.find(h => String(h.id) === String(id));
+      if (!item || !item.meta) return;
+      if (item.kind === 'converter') {
+        state.fromCode = item.meta.fromCode || state.fromCode;
+        state.toCode = item.meta.toCode || state.toCode;
+        document.getElementById('calc-amount-input').value = item.meta.amount ?? 1;
+        persistState();
+        updateConverterView();
+        switchTab('calc');
+        showToast('Loaded into Converter');
+      } else if (item.kind === 'roi') {
+        setProfitMode('roi');
+        if (item.meta.coinCode) document.getElementById('roi-coin-select').value = item.meta.coinCode;
+        if (item.meta.fiatCode) document.getElementById('roi-fiat-select').value = item.meta.fiatCode;
+        if (item.meta.investment !== undefined) document.getElementById('roi-investment-input').value = item.meta.investment;
+        if (item.meta.buy !== undefined) document.getElementById('roi-buy-input').value = item.meta.buy;
+        if (item.meta.sell !== undefined) document.getElementById('roi-sell-input').value = item.meta.sell;
+        if (item.meta.fee !== undefined) document.getElementById('roi-fee-input').value = item.meta.fee;
+        calculateRoiView();
+        switchTab('profit');
+      } else if (item.kind === 'dca') {
+        setProfitMode('dca');
+        if (item.meta.coinCode) document.getElementById('dca-coin-select').value = item.meta.coinCode;
+        if (item.meta.fiatCode) document.getElementById('dca-fiat-select').value = item.meta.fiatCode;
+        if (item.meta.targetPrice !== undefined) document.getElementById('dca-target-price-input').value = item.meta.targetPrice;
+        if (Array.isArray(item.meta.entries) && item.meta.entries.length) {
+          state.dcaEntries = JSON.parse(JSON.stringify(item.meta.entries));
+          renderDcaRows();
+        }
+        calculateDcaView();
+        switchTab('profit');
+      }
+    }
+
+    function deleteHistoryEntry(ev, id) {
+      ev.stopPropagation();
+      state.historyItems = state.historyItems.filter(h => String(h.id) !== String(id));
+      persistState();
+      renderHistoryLedger();
+    }
+
+    function clearHistoryLedger() {
+      state.historyItems = [];
+      persistState();
+      renderHistoryLedger();
+      showToast('History cleared');
+    }
+
+    function renderHistoryLedger() {
+      const el = document.getElementById('history-ledger-list');
+      if (!state.historyItems.length) {
+        el.innerHTML = `<div class="text-[11px] text-slate-500">No saved calculations yet</div>`;
+        return;
+      }
+      el.innerHTML = state.historyItems.map(h => `
+        <div onclick="loadHistoryEntry('${h.id}')" class="cursor-pointer p-2 rounded-xl bg-slate-950 hover:bg-slate-800/80 border border-slate-800 flex items-center justify-between gap-2 transition">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">${h.kind}</span>
+              <span class="text-[10px] font-mono text-slate-500">${h.timeStr}</span>
+            </div>
+            <p class="text-xs font-semibold text-slate-200 truncate mt-0.5">${h.summary}</p>
+          </div>
+          <button onclick="deleteHistoryEntry(event, '${h.id}')" class="text-rose-400 text-xs px-1.5 shrink-0">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        app: 'CryptoRate Live',
+        exportedAt: new Date().toISOString(),
+        defaultCurrency: state.defaultCurrency,
+        customP2pRates: state.customP2pRates,
+        comparisonSlots: state.comparisonSlots,
+        pinnedWatchlist: state.pinnedWatchlist,
+        portfolioHoldings: state.portfolioHoldings,
+        tradeJournal: state.tradeJournal,
+        historyItems: state.historyItems
+      };
+      downloadTextFile('cryptoratelive-backup.json', JSON.stringify(payload, null, 2), 'application/json');
+      showToast('✔ JSON Backup downloaded');
+    }
+
+    function exportJournalCsv() {
+      const rows = [['Date', 'Pair', 'Side', 'PnL_USD']];
+      state.tradeJournal.forEach(t => rows.push([t.date, t.pair, t.side, t.pnl]));
+      const csv = rows.map(r => r.join(',')).join('\n');
+      downloadTextFile('cryptoratelive-journal.csv', csv, 'text/csv');
+      showToast('✔ CSV exported');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.defaultCurrency) state.defaultCurrency = data.defaultCurrency;
+          if (data.customP2pRates) state.customP2pRates = { ...state.customP2pRates, ...data.customP2pRates };
+          if (Array.isArray(data.comparisonSlots)) state.comparisonSlots = data.comparisonSlots;
+          if (Array.isArray(data.pinnedWatchlist)) state.pinnedWatchlist = data.pinnedWatchlist;
+          if (Array.isArray(data.portfolioHoldings)) state.portfolioHoldings = data.portfolioHoldings;
+          if (Array.isArray(data.tradeJournal)) state.tradeJournal = data.tradeJournal;
+          if (Array.isArray(data.historyItems)) state.historyItems = data.historyItems;
+          persistState();
+          populateAllSelects();
+          refreshAllViews();
+          showToast('✔ Backup restored');
+        } catch (err) {
+          showToast('⚠️ Invalid JSON backup file');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /* =======================================================================
+       11. ADSTERRA CONFIGURATOR & PREVIEW/TEST MODE
+       ======================================================================= */
+    function loadAdConfigInputs() {
+      document.getElementById('ad-native-code').value = state.adsConfig.nativeCode || '';
+      document.getElementById('ad-banner320-code').value = state.adsConfig.banner320Code || '';
+      document.getElementById('ad-social-code').value = state.adsConfig.socialCode || '';
+      document.getElementById('ad-direct-link').value = state.adsConfig.directLink || '';
+      document.getElementById('ad-cooldown-sec').value = state.adsConfig.cooldownSec || 30;
+      updateAdPreviewButtonLabel();
+    }
+
+    function saveAdsterraConfig(silent = false) {
+      state.adsConfig.nativeCode = document.getElementById('ad-native-code').value.trim();
+      state.adsConfig.banner320Code = document.getElementById('ad-banner320-code').value.trim();
+      state.adsConfig.socialCode = document.getElementById('ad-social-code').value.trim();
+      state.adsConfig.directLink = document.getElementById('ad-direct-link').value.trim();
+      state.adsConfig.cooldownSec = Math.max(5, parseInt(document.getElementById('ad-cooldown-sec').value, 10) || 30);
+      persistState();
+      renderAdSlots();
+      if (!silent) showToast('✔ Adsterra config saved');
+    }
+
+    function toggleAdPreviewMode() {
+      state.adsConfig.previewTestMode = !state.adsConfig.previewTestMode;
+      persistState();
+      updateAdPreviewButtonLabel();
+      renderAdSlots();
+      showToast(state.adsConfig.previewTestMode ? 'Ad Test Preview ON' : 'Ad Test Preview OFF');
+    }
+
+    function updateAdPreviewButtonLabel() {
+      const btn = document.getElementById('btn-ad-preview-mode');
+      const badge = document.getElementById('ad-config-badge');
+      if (state.adsConfig.previewTestMode) {
+        btn.textContent = 'Test Preview: ON';
+        badge.textContent = 'Preview ON';
+        badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      } else {
+        btn.textContent = 'Test Preview: OFF';
+        const activeCount = [state.adsConfig.nativeCode, state.adsConfig.banner320Code, state.adsConfig.socialCode].filter(Boolean).length;
+        badge.textContent = `${activeCount}/3 Slots`;
+        badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300';
+      }
+    }
+
+    function injectHtmlSnippetIntoSlot(containerEl, snippet) {
+      containerEl.innerHTML = '';
+      if (!snippet) return;
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = snippet;
+      const scripts = Array.from(wrapper.querySelectorAll('script'));
+      scripts.forEach(s => s.remove());
+      containerEl.appendChild(wrapper);
+
+      scripts.forEach(oldScript => {
+        const newScript = document.createElement('script');
+        Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+        if (oldScript.textContent) newScript.textContent = oldScript.textContent;
+        containerEl.appendChild(newScript);
+      });
+    }
+
+    function renderAdSlots() {
+      const nativeSlot = document.getElementById('adsterra-native-slot');
+      const banner320Slot = document.getElementById('adsterra-320x50-slot');
+      const socialSlot = document.getElementById('adsterra-social-slot');
+
+      if (state.adsConfig.previewTestMode) {
+        nativeSlot.innerHTML = `<div class="py-2.5 px-3 text-center text-[11px] font-mono text-emerald-300 bg-slate-950 rounded-xl border border-dashed border-emerald-500/40">[Test Preview] Adsterra Native Banner (${state.adsConfig.cooldownSec}s cooldown)</div>`;
+        banner320Slot.innerHTML = `<div class="w-[320px] h-[50px] flex items-center justify-center text-[11px] font-mono text-amber-300 bg-slate-900 rounded-lg border border-dashed border-amber-400/40">[Test Preview] 320x50 Banner</div>`;
+        return;
+      }
+
+      injectHtmlSnippetIntoSlot(nativeSlot, state.adsConfig.nativeCode);
+      injectHtmlSnippetIntoSlot(banner320Slot, state.adsConfig.banner320Code);
+      injectHtmlSnippetIntoSlot(socialSlot, state.adsConfig.socialCode);
+    }
+
+    /* =======================================================================
+       12. PWA MANIFEST, SERVICE WORKER & INITIALIZATION
+       ======================================================================= */
+    function initPwaManifestAndWorker() {
+      try {
+        const manifest = {
+          name: 'CryptoRate Live — Crypto & World Fiat Calculator',
+          short_name: 'CryptoRate Live',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#070d19',
+          theme_color: '#070d19',
+          icons: [
+            {
+              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23070d19'/%3E%3Ccircle cx='96' cy='96' r='64' fill='none' stroke='%2310b981' stroke-width='11' stroke-dasharray='150 48'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='76' fill='%23f59e0b'%3E%E2%82%BF%3C/text%3E%3C/svg%3E",
+              sizes: '192x192',
+              type: 'image/svg+xml'
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.getElementById('pwa-manifest-link');
+        if (link) link.href = URL.createObjectURL(blob);
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          const swCode = `
+            const CACHE_NAME = 'cryptorate-live-cache-v1';
+            self.addEventListener('install', (event) => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function refreshAllViews() {
+      updateConverterView();
+      calculateRoiView();
+      calculateDcaView();
+      calculateCompoundView();
+      renderMarketView();
+      recalculateAllTraderTools();
+      renderPortfolioView();
+      renderTradeJournal();
+      renderHistoryLedger();
+
+      const syncEl = document.getElementById('set-last-sync-text');
+      if (syncEl) {
+        syncEl.textContent = state.lastSyncTime
+          ? `Last Sync: ${state.lastSyncTime}`
+          : 'Last Sync: Built-in Rates';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initPwaManifestAndWorker();
+      restoreState();
+      applyLanguageToDom();
+      populateAllSelects();
+      syncP2pToggleVisual();
+      updateSyncUiControls();
+      loadP2pRateForSelectedCurrency();
+      setPrecision(state.decimals);
+      loadAdConfigInputs();
+      renderAdSlots();
+      refreshAllViews();
+      syncMarketRates(false);
+      startAutoSyncTimer();
+    });
+  </script>
+</body>
+</html>
+```
